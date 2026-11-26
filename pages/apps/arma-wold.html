@@ -120,7 +120,7 @@ function el(tag,at,p){const e=document.createElementNS(NS,tag);for(const k in at
 function txt(p,x,y,s,anchor,cls,col){const t=el('text',{x,y,'text-anchor':anchor||'start',class:cls||''},p);t.textContent=s;if(col)t.style.fill=col;return t}
 const f2=v=>(Math.abs(v)<0.005?0:v).toFixed(2);
 const H=24;
-const st={step:0,sT:0,sD:0,lamS:0,series:'unemp',echo:'slow',size2:-0.8,time2:16,showEach:true,p1:0.8,p2:0,t1:0,t2:0,sbx:'infl',showYou:true};
+const st={step:0,sT:0,sD:0,sTC:1,lamS:0,series:'unemp',echo:'slow',size2:-0.8,time2:16,showEach:true,p1:0.8,p2:0,t1:0,t2:0,sbx:'infl',showYou:true};
 
 /* ---------- maths ---------- */
 const ECHOES={fast:{n:'Fades fast',ar:[0.5],ma:[]},slow:{n:'Fades slowly',ar:[0.85],ma:[]},hump:{n:'Builds, then fades',ar:[1.5,-0.6],ma:[]},one:{n:'Lasts one extra period',ar:[],ma:[0.8]}};
@@ -174,7 +174,7 @@ const BOXLEG=['var(--box)','decade mean (line) ± 1 sd (box)',1];
 
 /* ---------- data ---------- */
 const G=DATA.gdp,C=DATA.co2,M=DATA.models;
-const tbar=mean(G.trend);
+const tbar=mean(G.trend),cbar=mean(C.trend);
 const SER={gdp:'GDP growth',unemp:'Unemployment',infl:'Inflation',wn:'White noise'};
 function seriesOf(k){if(k==='wn')return{y:E.slice(0,200),labels:null,desc:'Simulated white noise (no memory at all)'};const D=M[k];return{y:D.y,labels:D.labels,desc:D.desc}}
 
@@ -214,10 +214,11 @@ const steps=[
     legend('lg1',[['var(--main)','series'],BOXLEG]);show2(false);
     $('readout').textContent=halves(y)}},
  {part:'A',t:'Fix 3: remove the season',
-  text:T`<p>Seasonality is another way the mean depends on the date: CO₂ is on average higher in May than in October, every year. So the mean depends on the calendar month.</p><p>The fix: regress the (already detrended) series on twelve <b>monthly dummies</b>, one per calendar month, without a constant. The OLS coefficient on each dummy is exactly that month's <b>average deviation</b>: the coefficient on the May dummy is the average of all May values. These are the bars in the lower chart.</p><p>Subtracting the fitted values (each observation's month coefficient) leaves the OLS residuals: the deseasonalised series. The slider subtracts a share of the fitted seasonal component; at 1 the series is exactly those residuals, and every month's average deviation is zero.</p><p>Statistical agencies do this to economic data before publishing <em>seasonally adjusted</em> series. Why bother? If two series are both seasonal and you regress one on the other, part of the slope just says "winter goes with winter": the calendar is an omitted variable.</p><p class="try">Try: drag the slider. The monthly averages shrink to zero, and the yearly up-and-down disappears from the series.</p>`,
-  sliders:[['lamS','Season removed',0,1,0.01]],
-  render(){const l=st.lamS,y=C.detr.map((v,i)=>v-l*C.seas[i]),mm=C.mm.map(v=>(1-l)*v);
-    panels('c1',[{title:'CO₂, detrended'+(l>0.99?' and deseasonalised':''),n:y.length,labels:C.labels,lines:[{y,col:'var(--season)',w:1.1}],zero:true,yr:[-4.5,4.5]}],260);legend('lg1',[]);
+  text:T`<p>Seasonality is another way the mean depends on the date: CO₂ is on average higher in May than in October, every year. So the mean depends on the calendar month.</p><p>The fix: regress the detrended series on twelve <b>monthly dummies</b>, one per calendar month, without a constant. The OLS coefficient on each dummy is exactly that month's <b>average deviation</b>: the coefficient on the May dummy is the average of all May values. These are the bars in the lower chart.</p><p>Subtracting the fitted values (each observation's month coefficient) leaves the OLS residuals: the deseasonalised series. The season slider subtracts a share of the fitted seasonal component; at 1 the series is exactly those residuals, and every month's average deviation is zero.</p><p>The trend slider removes the linear trend, as in Fix 1. Each fix subtracts its own component, so you can apply either one, or both.</p><p>Statistical agencies do this to economic data before publishing <em>seasonally adjusted</em> series. Why bother? If two series are both seasonal and you regress one on the other, part of the slope just says "winter goes with winter": the calendar is an omitted variable.</p><p class="try">Try: drag the season slider. The monthly averages shrink to zero, and the yearly up-and-down disappears from the series. Then put the trend back, and try removing only the season.</p>`,
+  sliders:[['sTC','Trend removed',0,1,0.005,v=>(100*lamT(v)).toFixed(1)+'%'],['lamS','Season removed',0,1,0.01]],
+  render(){const l=st.lamS,lt=lamT(st.sTC),base=C.y.map((v,i)=>v-lt*(C.trend[i]-cbar)),y=base.map((v,i)=>v-l*C.seas[i]),tr=C.trend.map(v=>v-lt*(v-cbar)),mm=C.mm.map(v=>(1-l)*v);
+    const ylo=Math.min(...base),yhi=Math.max(...base),pad=(yhi-ylo)*.06,done=[lt>0.99?'detrended':'',l>0.99?'deseasonalised':''].filter(Boolean).join(' and ');
+    panels('c1',[{title:'CO₂ (ppm)'+(done?', '+done:''),n:y.length,labels:C.labels,lines:[{y:tr,col:'var(--trend)',w:2,dash:'6 4'},{y,col:'var(--season)',w:1.1}],yr:[ylo-pad,yhi+pad]}],260);legend('lg1',[['var(--season)','series'],['var(--trend)','remaining trend']]);
     show2(true);panels('c2',[{title:'Average deviation by month = OLS coefficients on the monthly dummies (ppm)',n:12,kind:'month',bars:[{y:C.mm,col:'var(--season)',op:.18},{y:mm,col:'var(--season)'}],yr:[-4,4]}],180);legend('lg2',[['var(--season)','coefficient, original (faint) and what is left after subtracting (solid)']]);
     const gap=Math.max(...mm)-Math.min(...mm),mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],hi=C.mm.indexOf(Math.max(...C.mm)),lo=C.mm.indexOf(Math.min(...C.mm));$('readout').textContent=`Dummy coefficients: ${mn[hi]} ${f2(C.mm[hi])}, ${mn[lo]} ${f2(C.mm[lo])} ppm\nRemaining gap between highest and lowest month: ${f2(gap)} ppm`}},
  {part:'A',t:'What is left: memory',
