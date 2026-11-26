@@ -27,6 +27,10 @@ Some interactive apps for improving intuition on various models and concepts.
 * [Hypothesis Tests and Confidence Intervals](/pages/apps/hypothesis-testing.html)
 * [The Wald Test: testing several restrictions at once](/pages/apps/wald.html)
 
+##### Econometrics: time series
+
+* [Why ARMA Models: stationarity, Wold's theorem and ARMA](/pages/apps/arma-wold.html)
+
 ##### Microeconomics: asymmetric information
 
 * [Lemons: Akerlof adverse selection](/pages/apps/akerlof_app.html)
