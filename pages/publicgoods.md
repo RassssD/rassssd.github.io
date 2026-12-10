@@ -20,6 +20,7 @@ Some interactive apps for improving intuition on various models and concepts.
 * [Regression Geometry](/pages/apps/regression-geometry.html)
 * [Visualising Frisch-Waugh-Lovell](/pages/apps/fwl_app.html)
 * [Why do correlated variables give correlated estimates?](/pages/apps/correlated-estimates.html)
+* [Three Ways to Estimate: OLS, method of moments and maximum likelihood](/pages/apps/estimators_3ways.html)
 
 ##### Econometrics: inference
 

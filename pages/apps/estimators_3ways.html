@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Ways to Estimate</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{--bg:#fafaf7;--panel:#ffffff;--ink:#1d1d1b;--muted:#6b6b66;--line:#e3e2dc;--grid:#efeee9;
+--mom:#c27c0e;--ssr:#2f6fb3;--mle:#2e8b57;--cur:#1d1d1b;--true:#8a5aa8;--bad:#c0392b;--pt:#444;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--panel:#1f1f1d;--ink:#ecebe6;--muted:#9c9b94;--line:#34332f;--grid:#2a2a27;--mom:#e3a13a;--ssr:#6aa5e6;--mle:#5cc48a;--cur:#ecebe6;--true:#c39be0;--bad:#ef6b5b;--pt:#cfcec8}}
+:root[data-theme="dark"]{--bg:#161615;--panel:#1f1f1d;--ink:#ecebe6;--muted:#9c9b94;--line:#34332f;--grid:#2a2a27;--mom:#e3a13a;--ssr:#6aa5e6;--mle:#5cc48a;--cur:#ecebe6;--true:#c39be0;--bad:#ef6b5b;--pt:#cfcec8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+h1{font-size:1.25rem;margin:4px 0 2px}
+.sub{color:var(--muted);margin:0 0 12px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.pills button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:.88rem;cursor:pointer}
+.pills button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.text p{margin:0 0 8px}.text .try{color:var(--muted);font-style:italic}
+.ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+.ctl input[type=range]{flex:1;min-width:140px}
+.ov{display:flex;gap:6px;flex-wrap:wrap}
+.ov label{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.85rem;cursor:pointer;display:flex;align-items:center;gap:5px}
+.ov input{margin:0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%}
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.panel h3{margin:0 0 2px;font-size:.98rem;display:flex;align-items:center;gap:7px}
+.panel .cap{color:var(--muted);font-size:.84rem;margin:0 0 4px;min-height:2.6em}.panel .cap2{color:var(--ink);font-size:.84rem;margin:10px 0 2px;padding-top:8px;border-top:1px solid var(--line);min-height:2.6em}
+svg{width:100%;height:auto;display:block;touch-action:none}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:8px}
+td,th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+td.num{font-family:var(--mono);text-align:right}
+.warn{color:var(--bad);font-size:.88rem;min-height:1.3em;margin-top:6px}
+.muted{color:var(--muted);font-size:.84rem}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:4px}
+.leg span{display:flex;align-items:center;gap:5px}.sublab{font-size:.86rem;margin:6px 0 2px;color:var(--ink)}.note{font-size:.86rem;color:var(--muted);border-left:3px solid var(--true);padding:2px 0 2px 8px;margin-top:8px}.leg svg{width:26px;height:8px;flex:none}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.bar input[type=range]{flex:1;min-width:160px}
+.mini{font-family:var(--mono);font-size:.82rem;display:flex;gap:10px;flex-wrap:wrap}
+.brief{font-size:.92rem;margin-bottom:4px}
+.bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.text h2{font-size:1rem;margin:0 0 8px}
+#assess dl{margin:0}#assess dt{font-weight:600;margin-top:8px;display:flex;align-items:center;gap:6px}#assess dd{margin:2px 0 0 16px;font-size:.92rem}#assess .verdict{margin-top:12px;padding:8px 10px;border-radius:8px;background:var(--grid);font-size:.92rem}
+@media (max-width:860px){.bottom{grid-template-columns:1fr}}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:4px 0 14px;flex-wrap:wrap}
+.tabs button{border:none;background:none;color:var(--muted);font:inherit;font-size:.95rem;padding:8px 14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+.verdict{padding:8px 10px;border-radius:8px;background:var(--grid);font-size:.92rem}
+th.num{text-align:right}
+.grid td{vertical-align:top;font-size:.88rem;line-height:1.55}.grid tr.sel{background:var(--grid)}.ok{color:var(--mle)}.no{color:var(--bad)}
+@media (max-width:860px){.top{grid-template-columns:1fr}.panels{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Three ways to estimate</h1>
+<div class="tabs" id="tabs"></div>
+<section id="t-est" class="tab">
+<p class="sub">The data are a sample from a known "true" distribution (dashed purple). We pretend not to know its parameter and recover it three ways. Move the parameter with the slider (or by clicking a bottom curve), drag the data points, or draw a new sample. Each column shows one method: what it measures at the current parameter (top), and that measure as a function of the parameter (bottom).</p>
+<div class="pills" id="pills"></div>
+<div class="bar">
+ <span id="plab" style="font-family:var(--mono)"></span><input type="range" id="theta" step="0.001"><span id="pval" style="font-family:var(--mono);min-width:4em"></span>
+ <span id="mini" class="mini"></span>
+ <button class="btn" id="draw">New sample</button><button class="btn" id="reset">Reset</button>
+</div>
+<div class="top">
+ <div class="card text"><div id="text"></div></div>
+ <div class="card">
+  <div class="sublab" id="labA"></div>
+  <svg id="stripA" viewBox="0 0 640 270"></svg>
+  <div class="leg" id="leg"></div>
+ </div>
+</div>
+<div class="panels">
+ <div class="card panel"><h3><span class="dot" style="background:var(--mom)"></span>Method of moments</h3><p class="cap" id="lmom"></p><svg id="omom" viewBox="0 0 380 190"></svg><p class="cap2" id="capMom"></p><svg id="pMom" viewBox="0 0 380 230"></svg></div>
+ <div class="card panel"><h3><span class="dot" style="background:var(--ssr)"></span>Least squares</h3><p class="cap" id="lssr"></p><svg id="ossr" viewBox="0 0 380 190"></svg><p class="cap2" id="capSsr"></p><svg id="pSsr" viewBox="0 0 380 230"></svg></div>
+ <div class="card panel"><h3><span class="dot" style="background:var(--mle)"></span>Maximum likelihood</h3><p class="cap" id="lmle"></p><svg id="omle" viewBox="0 0 380 190"></svg><p class="cap2" id="capMle"></p><svg id="pMle" viewBox="0 0 380 230"></svg></div>
+</div>
+<div class="bottom">
+ <div class="card text"><h2>Estimates</h2>
+  <table id="tab"></table>
+  <div class="warn" id="warn"></div>
+  <div class="note">Each method finds the best fit <em>for this sample</em>. That need not equal the true value: a different sample gives a different estimate. The gap is sampling error, not a failure of the method. Press "New sample" to see it.</div>
+ </div>
+ <div class="card text"><h2>Assessment</h2><div id="assess"></div></div>
+</div>
+</section>
+
+<section id="t-rep" class="tab" hidden>
+<div class="top">
+ <div class="card text">
+  <p>The first tab looked at <b>one</b> sample. An estimator is a rule, and a rule should be judged by how it does <b>across many samples</b> drawn from the same truth. Here we draw 1,000 samples of size \(n\), apply each method to every one, and plot where the estimates land.</p>
+  <p>Read each histogram as: where is it centred (<b>bias</b>: is it on the purple line?) and how wide is it (<b>variance</b>)? The table combines both into the root mean squared error, \(\text{RMSE}=\sqrt{\text{bias}^2+\text{SD}^2}\).</p>
+  <p class="try" id="repTry"></p>
+ </div>
+ <div class="card">
+  <div class="pills" id="repPills"></div>
+  <div class="ctl"><span style="font-family:var(--mono)">n</span><input type="range" id="repN" min="5" max="100" step="1" value="10"><span id="repNv" style="font-family:var(--mono);min-width:3em"></span><button class="btn" id="repGo">Draw 1,000 new samples</button></div>
+  <p class="muted" id="repNote"></p>
+  <table id="repTab"></table>
+ </div>
+</div>
+<div class="panels" id="repHist"></div>
+</section>
+
+<section id="t-mis" class="tab" hidden>
+<div class="top">
+ <div class="card text">
+  <p>So far the distribution we <b>assumed</b> was always the true one. In practice we never know it. What happens to an MLE when the assumed distribution is wrong?</p>
+  <p>The model is \(y_i=\mu+u_i\) with \(E[u_i]=0\) and true \(\mu=0\). Two researchers use the same data. One <b>assumes normal</b> errors, so their MLE is the <b>mean</b>; the other <b>assumes Laplace</b> errors, so their MLE is the <b>median</b>. Each also reports the standard error <em>their own likelihood</em> implies.</p>
+  <p>Three different things can go wrong with a misspecified likelihood:</p>
+  <ol style="margin:0 0 8px 18px;padding:0"><li><b>Bias:</b> the estimate is centred on the wrong value, and more data does not fix it.</li><li><b>Inefficiency:</b> the estimate is centred correctly, but noisier than it needs to be.</li><li><b>Wrong standard errors:</b> the model misreports how precise its own estimate is.</li></ol>
+  <p class="try">Try: go through the four truths, and use the summary table to see which problem shows up where. Then raise \(n\) with "Skewed" selected: the median's bias does not shrink.</p>
+ </div>
+ <div class="card">
+  <div class="ctl"><span class="muted">True distribution:</span><div class="pills" id="misPills" style="margin:0"></div></div>
+  <div class="ctl"><span style="font-family:var(--mono)">n</span><input type="range" id="misN" min="10" max="200" step="1" value="100"><span id="misNv" style="font-family:var(--mono);min-width:3em"></span><button class="btn" id="misGo">Draw new samples</button></div>
+  <svg id="misDens" viewBox="0 0 640 170"></svg>
+  <div class="leg"><span><svg width="26" height="8"><line x1="0" y1="4" x2="26" y2="4" stroke="var(--true)" stroke-width="2" stroke-dasharray="6 4"/></svg>true distribution</span><span><svg width="26" height="8"><line x1="0" y1="4" x2="26" y2="4" stroke="var(--ssr)" stroke-width="2"/></svg>best-fitting normal</span><span><svg width="26" height="8"><line x1="0" y1="4" x2="26" y2="4" stroke="var(--mom)" stroke-width="2"/></svg>best-fitting Laplace</span></div>
+ </div>
+</div>
+<div class="bottom">
+ <div class="card panel"><h3><span class="dot" style="background:var(--ssr)"></span>Assume normal: MLE = mean</h3><svg id="misH1" viewBox="0 0 380 200"></svg><div class="muted">Bars: actual spread across 1,000 samples. Dashed: the spread the model claims.</div></div>
+ <div class="card panel"><h3><span class="dot" style="background:var(--mom)"></span>Assume Laplace: MLE = median</h3><svg id="misH2" viewBox="0 0 380 200"></svg><div class="muted">Bars: actual spread across 1,000 samples. Dashed: the spread the model claims.</div></div>
+</div>
+<div class="card" style="margin-top:14px"><div class="verdict" id="misVerdict"></div></div>
+<div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px;font-size:1rem">Summary: every truth, both assumptions (n = <span id="misNs"></span>)</h3><table id="misGrid" class="grid"></table>
+<p class="muted" style="margin:8px 0 0">Centred: bias smaller than a third of the SD. Precise: SD within 10% of the better estimator. Honest SE: reported SE within 15% of the actual SD (the median's SE formula is a large-sample approximation, so even the correct Laplace model is a few percent low at moderate n).</p></div>
+</section>
+
+<section id="t-curv" class="tab" hidden>
+<div class="top">
+ <div class="card text">
+  <p>MLE gives us standard errors almost for free: <b>a sharply peaked log-likelihood means a precise estimate</b>. If the data pin down the parameter, moving away from \(\hat\theta\) makes them much less likely; if the curve is flat, many values fit about equally well.</p>
+  <p>The curvature at the peak is the (observed) <b>Fisher information</b>, \(I=-\ell''(\hat\theta)\), and \(\text{SE}(\hat\theta)\approx 1/\sqrt{I}\). Equivalently: the SE is how far you move before the log-likelihood falls by \(\tfrac12\).</p>
+  <p id="curvFormula"></p>
+  <p class="try">Try: increase \(n\). The curve narrows, the SE shrinks like \(1/\sqrt n\), and the histogram of estimates across repeated samples (right) narrows in step with the curvature-based SE.</p>
+ </div>
+ <div class="card">
+  <div class="pills" id="curvPills"></div>
+  <div class="ctl"><span style="font-family:var(--mono)">n</span><input type="range" id="curvN" min="5" max="200" step="1" value="10"><span id="curvNv" style="font-family:var(--mono);min-width:3em"></span><button class="btn" id="curvGo">New sample</button></div>
+  <table id="curvTab"></table>
+  <p class="muted" id="curvLogs" style="margin-top:8px"></p>
+ </div>
+</div>
+<div class="bottom">
+ <div class="card panel"><h3><span class="dot" style="background:var(--mle)"></span>Log-likelihood of this sample, relative to its peak</h3><svg id="curvLL" viewBox="0 0 380 250"></svg></div>
+ <div class="card panel"><h3><span class="dot" style="background:var(--mle)"></span>Estimates across 1,000 samples of the same size</h3><svg id="curvH" viewBox="0 0 380 250"></svg><p class="muted">Bars: actual spread. Curve: a normal with SD equal to the curvature-based SE.</p></div>
+</div>
+</section>
+</div>
+<script>
+const $=id=>document.getElementById(id);const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const txt=(p,x,y,s,a={})=>{const e=el('text',Object.assign({x,y,fill:'var(--muted)','font-size':12},a),p);e.textContent=s;return e};
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const median=a=>{const b=[...a].sort((x,y)=>x-y),n=b.length;return n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2};
+const f3=v=>(Math.abs(v)<1e-9?0:v).toFixed(3);const r2=v=>Math.round(v*100)/100;const LN2PI=Math.log(2*Math.PI);
+let seed=7;const rnd=()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296};
+const rnorm=()=>{let u=0;while(!u)u=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*rnd())};
+const rlap=()=>{const u=rnd()-0.5;return -Math.sign(u)*Math.log(1-2*Math.abs(u))};
+const phi=u=>Math.exp(-u*u/2)/Math.sqrt(2*Math.PI),lap=u=>Math.exp(-Math.abs(u))/2;
+
+const S={
+ normal:{name:'1. Normal mean',par:'μ',truth:1,rng:[-2,4],xr:[-2.5,4.5],kind:'loc',K:420,data:[-0.5,0.2,0.6,0.9,1.2,1.5,1.9,2.8],start:-0.6,
+  pdf:phi,ll:(d,t)=>d.reduce((s,y)=>s-0.5*(y-t)**2-0.5*LN2PI,0),draw:()=>Array.from({length:8},()=>r2(1+rnorm())),
+  est:d=>({mom:mean(d),ssr:mean(d),mle:mean(d)}),
+  mom:(d,t)=>mean(d)-t,momLab:'\\(\\bar y-\\mu\\)',ssrLab:'\\(\\sum_i(y_i-\\mu)^2\\)',llLab:'\\(\\ell(\\mu)=\\sum_i\\ln\\phi(y_i-\\mu)\\)',
+  text:`<p>Eight draws from \\(N(1,1)\\) (dashed purple). Pretend we don't know \\(\\mu=1\\) and estimate it. The solid curve is the distribution implied by the slider: estimation means moving it until it fits the data best, by some criterion.</p><p><b>Moments:</b> impose \\(E[y-\\mu]=0\\) on the sample. <b>Least squares:</b> minimise the total squared distance. <b>MLE:</b> make the data as likely as possible, i.e. maximise the product of the density heights at the points.</p><p>All three give \\(\\bar y\\): the log of a normal density is minus a squared distance, so the log-likelihood is the SSR curve flipped. The estimate is not exactly 1: that gap is sampling error.</p><p class="try">Try: press "New sample" a few times. The estimate moves around the true value, but all three methods always agree.</p>`},
+ reg:{name:'2. Regression slope',par:'β',truth:1,rng:[-0.5,2.5],xr:[0,4],yr:[-1.5,5.5],kind:'reg',data:[[0.5,0.8],[1,0.4],[1.5,1.9],[2,1.5],[2.5,3.0],[3,2.4],[3.5,3.7]],start:0.3,
+  ll:(d,b)=>d.reduce((s,[x,y])=>s-0.5*(y-b*x)**2-0.5*LN2PI,0),draw:()=>[0.5,1,1.5,2,2.5,3,3.5].map(x=>[x,r2(x+rnorm())]),
+  est:d=>{const b=d.reduce((s,[x,y])=>s+x*y,0)/d.reduce((s,[x])=>s+x*x,0);return{mom:b,ssr:b,mle:b}},
+  mom:(d,b)=>mean(d.map(([x,y])=>x*(y-b*x))),momLab:'\\(\\frac1n\\sum_i x_i(y_i-\\beta x_i)\\)',ssrLab:'\\(\\sum_i(y_i-\\beta x_i)^2\\)',llLab:'\\(\\ell(\\beta)=\\sum_i\\ln\\phi(y_i-\\beta x_i)\\)',
+  text:`<p>Now the mean depends on \\(x\\): \\(y_i\\sim N(\\beta x_i,1)\\) with true \\(\\beta=1\\) (dashed purple line). The last setting was the special case \\(x_i=1\\). Each point is a draw from its own normal distribution, centred on the line, along its dashed vertical.</p><p><b>Moments:</b> \\(E[x_iu_i]=0\\) becomes \\(\\frac1n\\sum x_i(y_i-\\beta x_i)=0\\). <b>Least squares:</b> its first-order condition is exactly that moment condition. <b>MLE:</b> the log-likelihood is \\(-\\tfrac12\\text{SSR}\\) plus a constant.</p><p>So all three give \\(\\hat\\beta=\\sum x_iy_i/\\sum x_i^2\\): OLS.</p><p class="try">Try: drag a point at large \\(x\\), then one at small \\(x\\). The large-\\(x\\) point moves the estimate more: the moment condition weights residuals by \\(x_i\\).</p>`},
+ laplace:{name:'3. Outlier, Laplace errors',par:'μ',truth:0,rng:[-3,7],xr:[-3.5,7.5],kind:'loc',K:330,data:[-1.3,-0.8,-0.4,-0.1,0.1,0.3,0.6,1.1,6.0],start:-1.5,
+  pdf:lap,ll:(d,t)=>d.reduce((s,y)=>s-Math.abs(y-t)-Math.LN2,0),draw:()=>Array.from({length:8},()=>r2(rlap())).concat([6]),
+  est:d=>({mom:mean(d),ssr:mean(d),mle:median(d)}),
+  mom:(d,t)=>mean(d)-t,momLab:'\\(\\bar y-\\mu\\)',ssrLab:'\\(\\sum_i(y_i-\\mu)^2\\)',llLab:'\\(\\ell(\\mu)=-\\sum_i|y_i-\\mu|\\)+const',
+  text:`<p>Back to estimating a centre, true \\(\\mu=0\\), but now the distribution is <b>Laplace</b>, \\(f(u)=\\tfrac12 e^{-|u|}\\): a sharp peak and fat tails. One observation, at 6, is an outlier (think of a data-entry error).</p><p>Moments and least squares never use the distribution, so they still give \\(\\bar y\\). The log-likelihood is now minus the sum of <em>absolute</em> distances, so the MLE is the <b>median</b>.</p><p>The assumed distribution decides which loss you minimise: normal gives squares and the mean, Laplace gives absolute values and the median.</p><p class="try">Try: drag the outlier further out. The mean follows it; the median does not move.</p>`},
+ unif:{name:'4. Uniform [0, θ]',par:'θ',truth:5,rng:[1,9],xr:[-0.3,9.3],kind:'unif',K:170,data:[0.2,0.4,0.7,1.1,1.5,2.0,2.4,4.8],start:2,
+  ll:(d,t)=>Math.max(...d)>t?-Infinity:-d.length*Math.log(t),draw:()=>Array.from({length:8},()=>r2(5*rnd())),
+  est:d=>({mom:2*mean(d),ssr:2*mean(d),mle:Math.max(...d)}),
+  mom:(d,t)=>mean(d)-t/2,momLab:'\\(\\bar y-\\theta/2\\)',ssrLab:'\\(\\sum_i(y_i-\\theta/2)^2\\)',llLab:'\\(\\ell(\\theta)=-n\\ln\\theta\\) if \\(\\theta\\ge\\max_i y_i\\), else \\(-\\infty\\)',
+  text:`<p>Draws from a uniform on \\([0,\\theta]\\) with true \\(\\theta=5\\); we want the upper end.</p><p><b>Moments:</b> \\(E[y]=\\theta/2\\), so \\(\\hat\\theta=2\\bar y\\). Least squares around the mean \\(\\theta/2\\) gives the same. <b>MLE:</b> the density is \\(1/\\theta\\) on \\([0,\\theta]\\), so shrinking \\(\\theta\\) makes every point more likely, until \\(\\theta\\) drops below the largest point, which then has probability zero. The likelihood is a cliff: \\(\\hat\\theta_{ML}=\\max_i y_i\\).</p><p>The moment estimate uses only the mean and can be <em>impossible</em>: smaller than a value we actually observed.</p><p class="try">Try: drag the largest point and watch the MLE track it exactly. Then draw new samples: the MLE is always a bit below 5 (biased), but much less variable than \\(2\\bar y\\).</p>`}
+};
+
+const BRIEF={normal:'Eight draws from \\(N(1,1)\\). Estimate the mean \\(\\mu\\) (true value 1).',
+ reg:'Seven draws with \\(y_i\\sim N(\\beta x_i,1)\\). Estimate the slope \\(\\beta\\) (true value 1).',
+ laplace:'Eight draws from a Laplace distribution centred at 0, plus one outlier at 6. Estimate the centre \\(\\mu\\).',
+ unif:'Eight draws from a uniform on \\([0,\\theta]\\). Estimate the upper end \\(\\theta\\) (true value 5).'};
+const dot=k=>`<span class="dot" style="background:var(--${k})"></span>`;
+const ASSESS={
+ normal:`<dl><dt>${dot('mom')}Moments</dt><dd>Needs only \\(E[y]=\\mu\\). Unbiased and consistent whatever the distribution.</dd>
+ <dt>${dot('ssr')}Least squares</dt><dd>Same estimator, same assumptions: the mean minimises squared distance.</dd>
+ <dt>${dot('mle')}Maximum likelihood</dt><dd>Same estimator again, but now we know more: if the data really are normal, no unbiased estimator has lower variance (Cramér–Rao).</dd></dl>
+ <div class="verdict">All three are identical here. Normality adds nothing to the estimate, only to what we can say about its precision.</div>`,
+ reg:`<dl><dt>${dot('mom')}Moments</dt><dd>Needs only \\(E[x_iu_i]=0\\): the regressor is uncorrelated with the error.</dd>
+ <dt>${dot('ssr')}Least squares</dt><dd>Its first-order condition is that moment condition, so it is the same estimator: OLS.</dd>
+ <dt>${dot('mle')}Maximum likelihood</dt><dd>With normal errors, also OLS. The extra assumption buys efficiency among all unbiased estimators, not just linear ones (stronger than Gauss–Markov).</dd></dl>
+ <div class="verdict">Same estimate, three justifications. Moments and least squares need far less, which is why OLS is usually motivated that way.</div>`,
+ laplace:`<dl><dt>${dot('mom')}Moments</dt><dd>The mean: still unbiased, but every point pulls on it in proportion to its distance, so one outlier moves it a lot.</dd>
+ <dt>${dot('ssr')}Least squares</dt><dd>The same mean; squaring makes far points dominate the criterion.</dd>
+ <dt>${dot('mle')}Maximum likelihood</dt><dd>The median: robust to the outlier and more precise when the tails really are fat. But if the data were actually normal, the median would be noisier than the mean (about 64% as efficient).</dd></dl>
+ <div class="verdict">Here the MLE wins, because it uses the right distribution. Its advantage depends entirely on that assumption being correct.</div>`,
+ unif:`<dl><dt>${dot('mom')}Moments</dt><dd>\\(2\\bar y\\): unbiased, but it uses only the average, so it is noisy (variance \\(\\theta^2/3n\\)) and can fall below a value we actually saw.</dd>
+ <dt>${dot('ssr')}Least squares</dt><dd>Fits the centre \\(\\theta/2\\), so it gives the same \\(2\\bar y\\) and shares its problems.</dd>
+ <dt>${dot('mle')}Maximum likelihood</dt><dd>\\(\\max_i y_i\\): always a possible value, and far less variable (variance shrinks like \\(1/n^2\\), not \\(1/n\\)). It is biased down, since the maximum never exceeds \\(\\theta\\); \\(\\tfrac{n+1}{n}\\max_i y_i\\) fixes that.</dd></dl>
+ <div class="verdict">The MLE is clearly better: using the shape of the distribution, not just its mean, pays off. A reminder that MLE need not be unbiased.</div>`};
+let key='normal';const D={},T={};for(const k in S){D[k]=JSON.parse(JSON.stringify(S[k].data));T[k]=S[k].start}
+
+function setup(){const s=S[key];const r=$('theta');r.min=s.rng[0];r.max=s.rng[1];r.value=T[key];
+ $('plab').textContent=s.par;$('assess').innerHTML=ASSESS[key];$('text').innerHTML=s.text;$('capMom').innerHTML='As a function of '+s.par+': find where the sample moment condition '+s.momLab+' equals zero.';
+ $('capSsr').innerHTML='As a function of '+s.par+': minimise '+s.ssrLab+'.';$('capMle').innerHTML='As a function of '+s.par+': maximise '+s.llLab+'.';
+ document.querySelectorAll('#pills button').forEach(b=>b.classList.toggle('on',b.dataset.k===key));tex(document.body);render()}
+function tex(n){if(window.renderMathInElement)renderMathInElement(n,{delimiters:[{left:'\\(',right:'\\)',display:false}]})}
+
+function curve(id,f,s,t,est,which,opt={}){const svg=$(id);svg.innerHTML='';const W=380,H=230,pl=46,pr=10,pt=16,pb=30;
+ const [a,b]=s.rng,N=400,xs=[],ys=[];for(let i=0;i<=N;i++){const x=a+(b-a)*i/N;xs.push(x);ys.push(f(x))}
+ const fin=ys.filter(Number.isFinite);let lo=Math.min(...fin),hi=Math.max(...fin);if(opt.zero){lo=Math.min(lo,0);hi=Math.max(hi,0)}
+ const pad=(hi-lo)*0.08||1;lo-=pad;hi+=pad;
+ const X=v=>pl+(v-a)/(b-a)*(W-pl-pr),Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+ el('rect',{x:pl,y:pt,width:W-pl-pr,height:H-pt-pb,fill:'none',stroke:'var(--line)'},svg);
+ nice(lo,hi).forEach(v=>{el('line',{x1:pl,x2:W-pr,y1:Y(v),y2:Y(v),stroke:'var(--grid)'},svg);txt(svg,pl-5,Y(v)+4,fmtT(v),{'text-anchor':'end','font-size':10})});
+ nice(a,b).forEach(v=>txt(svg,X(v),H-pb+14,fmtT(v),{'text-anchor':'middle','font-size':10}));txt(svg,(pl+W-pr)/2,H-3,s.par,{'text-anchor':'middle','font-size':11});
+ if(opt.zero)el('line',{x1:pl,x2:W-pr,y1:Y(0),y2:Y(0),stroke:'var(--muted)','stroke-dasharray':'3 3'},svg);
+ el('line',{x1:X(s.truth),x2:X(s.truth),y1:pt,y2:H-pb,stroke:'var(--true)','stroke-width':1.5,'stroke-opacity':.6},svg);txt(svg,X(s.truth),pt-4,'true',{'text-anchor':'middle','font-size':10,fill:'var(--true)'});
+ let d='',pen=false;xs.forEach((x,i)=>{const y=ys[i];if(!Number.isFinite(y)){pen=false;return}const yy=Math.max(pt,Math.min(H-pb,Y(y)));d+=(pen?'L':'M')+X(x).toFixed(1)+' '+yy.toFixed(1);pen=true});
+ el('path',{d,fill:'none',stroke:'var(--'+which+')','stroke-width':2.4},svg);
+ if(opt.cliff!=null){el('line',{x1:X(opt.cliff),x2:X(opt.cliff),y1:Y(f(opt.cliff)),y2:H-pb,stroke:'var(--'+which+')','stroke-width':2.4},svg);txt(svg,pl+6,H-pb-6,'likelihood = 0',{'font-size':10,fill:'var(--bad)'})}
+ const e=est[which];el('line',{x1:X(e),x2:X(e),y1:pt,y2:H-pb,stroke:'var(--'+which+')','stroke-dasharray':'5 4'},svg);
+ const fv=f(t),cy=Number.isFinite(fv)?Math.max(pt,Math.min(H-pb,Y(fv))):H-pb;
+ el('line',{x1:X(t),x2:X(t),y1:pt,y2:H-pb,stroke:'var(--cur)','stroke-opacity':.3},svg);el('circle',{cx:X(t),cy,r:5,fill:'var(--cur)'},svg);
+ const pick=ev=>{const r=svg.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*W;setT(a+(x-pl)/(W-pl-pr)*(b-a))};
+ svg.onpointerdown=ev=>{pick(ev);svg.setPointerCapture(ev.pointerId);svg.onpointermove=pick};svg.onpointerup=()=>svg.onpointermove=null}
+function nice(lo,hi){const sp=hi-lo,st=Math.pow(10,Math.floor(Math.log10(sp/4))),m=[1,2,5,10].find(k=>sp/(st*k)<=5)*st,o=[];for(let v=Math.ceil(lo/m)*m;v<=hi+1e-9;v+=m)o.push(+v.toFixed(10));return o}
+function fmtT(v){const a=Math.abs(v);return a>=1000?(v/1000).toFixed(1)+'k':a>=10||v===Math.round(v)?String(Math.round(v*10)/10):v.toFixed(1)}
+function setT(v){const s=S[key];T[key]=Math.max(s.rng[0],Math.min(s.rng[1],v));$('theta').value=T[key];render()}
+
+function axis(svg,s,W,H,base,pl,pr){const [a,b]=s.xr,X=v=>pl+(v-a)/(b-a)*(W-pl-pr);el('line',{x1:pl,x2:W-pr,y1:base,y2:base,stroke:'var(--muted)'},svg);
+ nice(a,b).forEach(v=>{el('line',{x1:X(v),x2:X(v),y1:base,y2:base+5,stroke:'var(--muted)'},svg);txt(svg,X(v),base+18,fmtT(v),{'text-anchor':'middle','font-size':11})});return X}
+function dots(svg,s,d,t,X,base,W,pl,pr){const [a,b]=s.xr;d.forEach((y,i)=>{const bad=s.kind==='unif'&&y>t;const g=el('circle',{cx:X(y),cy:base,r:8,fill:bad?'var(--bad)':'var(--pt)',stroke:'var(--panel)','stroke-width':2,style:'cursor:ew-resize'},svg);
+ g.onpointerdown=ev=>{ev.stopPropagation();svg.setPointerCapture(ev.pointerId);svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;let v=a+(x-pl)/(W-pl-pr)*(b-a);if(s.kind==='unif')v=Math.max(0.02,v);d[i]=r2(Math.max(a,Math.min(b,v)));render()};svg.onpointerup=()=>svg.onpointermove=null}})}
+function marks(svg,s,t,X,base){const c=s.kind==='unif'?t/2:t;el('line',{x1:X(c),x2:X(c),y1:16,y2:base,stroke:'var(--cur)','stroke-dasharray':'4 3','stroke-opacity':.55},svg);txt(svg,X(c),12,s.kind==='unif'?'θ/2':'μ',{'text-anchor':'middle',fill:'var(--ink)'});
+ if(s.kind==='unif'){el('line',{x1:X(t),x2:X(t),y1:16,y2:base,stroke:'var(--cur)','stroke-opacity':.55},svg);txt(svg,X(t),12,'θ',{'text-anchor':'middle',fill:'var(--ink)'})}}
+function dens(svg,s,m,X,base,K,style){const [a,b]=s.xr;if(s.kind==='unif'){const h=Math.min(K/m,base-20);return el('path',Object.assign({d:`M${X(0)} ${base}L${X(0)} ${base-h}L${X(m)} ${base-h}L${X(m)} ${base}`},style),svg)}
+ let p='';for(let i=0;i<=300;i++){const x=a+(b-a)*i/300;p+=(i?'L':'M')+X(x).toFixed(1)+' '+(base-s.pdf(x-m)*K).toFixed(1)}
+ if(style.fill&&style.fill!=='none'){el('path',{d:p+`L${X(b)} ${base}L${X(a)} ${base}Z`,fill:style.fill,'fill-opacity':style['fill-opacity'],stroke:'none'},svg);style=Object.assign({},style,{fill:'none'})}
+ return el('path',Object.assign({d:p},style),svg)}
+
+function strip(s,d,t){const A=$('stripA');A.innerHTML='';
+ ['mom','ssr','mle'].forEach(m=>{const o=$('o'+m);o.innerHTML='';o.setAttribute('viewBox',s.kind==='reg'?'0 0 380 230':'0 0 380 190')});
+ if(s.kind==='reg'){regTop(A,s,d,t);['mom','ssr','mle'].forEach(m=>ovReg($('o'+m),s,d,t,m));return}
+ const W=640,H=270,pl=30,pr=16,base=238,K=s.K*1.02;
+ const X=axis(A,s,W,H,base,pl,pr);
+ dens(A,s,s.truth,X,base,K,{fill:'var(--true)','fill-opacity':.08,stroke:'var(--true)','stroke-width':2,'stroke-dasharray':'6 4'});
+ dens(A,s,t,X,base,K,{fill:'none',stroke:'var(--cur)','stroke-width':2});
+ marks(A,s,t,X,base);dots(A,s,d,t,X,base,W,pl,pr);
+ ['mom','ssr','mle'].forEach(m=>ovLoc($('o'+m),s,d,t,m));
+ const L={mom:'Deviations from the centre. Make them sum to zero.',ssr:'A square on each residual. Make the total area as small as possible.',mle:s.kind==='unif'?'Each point contributes the height 1/θ; a red point lies outside [0, θ], so the likelihood is zero.':'Density height at each point. Make their product as large as possible.'};
+ for(const m in L)$('l'+m).textContent=L[m]}
+
+function ovLoc(B,s,d,t,ov){const W=380,H=190,pl=16,pr=12,base=160,K=s.K*0.62,c=s.kind==='unif'?t/2:t;
+ const X=axis(B,s,W,H,base,pl,pr);const id='clip'+ov;const cp=el('clipPath',{id},el('defs',{},B));el('rect',{x:0,y:18,width:W,height:base-18},cp);const g=el('g',{'clip-path':`url(#${id})`},B);
+ if(ov==='mle'){dens(g,s,t,X,base,K,{fill:'var(--mle)','fill-opacity':.08,stroke:'var(--mle)','stroke-width':2});
+  d.forEach(y=>{const h=s.kind==='unif'?(y<=t?Math.min(K/t,base-20):0):s.pdf(y-t)*K;if(h>0)el('line',{x1:X(y),x2:X(y),y1:base,y2:base-h,stroke:'var(--mle)','stroke-width':2.4},g)});
+  const ll=s.ll(d,t);txt(B,W-pr,12,'log-likelihood = '+(Number.isFinite(ll)?f3(ll):'−∞'),{'text-anchor':'end','font-size':11,fill:'var(--mle)'})}
+ if(ov==='ssr'){const ppu=(W-pl-pr)/(s.xr[1]-s.xr[0]);d.forEach(y=>{const w=Math.abs(y-c)*ppu,x0=Math.min(X(y),X(c));el('rect',{x:x0,y:base-w,width:w,height:w,fill:'var(--ssr)','fill-opacity':.13,stroke:'var(--ssr)','stroke-opacity':.6},g)});
+  txt(B,W-pr,12,'total area = '+f3(d.reduce((a,y)=>a+(y-c)**2,0)),{'text-anchor':'end','font-size':11,fill:'var(--ssr)'})}
+ if(ov==='mom'){const sp=Math.min(15,120/d.length);d.forEach((y,i)=>{const yy=base-14-i*sp;el('line',{x1:X(c),x2:X(y),y1:yy,y2:yy,stroke:'var(--mom)','stroke-width':2.6,'stroke-opacity':y>c?1:.55},g);el('circle',{cx:X(y),cy:yy,r:2.6,fill:'var(--mom)'},g)});
+  txt(B,W-pr,12,'sum of deviations = '+f3(d.reduce((a,y)=>a+(y-c),0)),{'text-anchor':'end','font-size':11,fill:'var(--mom)'})}
+ const cx=X(c);el('line',{x1:cx,x2:cx,y1:18,y2:base,stroke:'var(--cur)','stroke-dasharray':'4 3','stroke-opacity':.55},B);
+ if(s.kind==='unif')el('line',{x1:X(t),x2:X(t),y1:18,y2:base,stroke:'var(--cur)','stroke-opacity':.55},B);
+ dots(B,s,d,t,X,base,W,pl,pr);B.querySelectorAll('circle[r="8"]').forEach(c2=>c2.setAttribute('r',6))}
+
+function regFrame(svg,s,d,W,H,pl,pr,pt,pb){const [xa,xb]=s.xr,[ya,yb]=s.yr;const X=v=>pl+(v-xa)/(xb-xa)*(W-pl-pr),Y=v=>pt+(yb-v)/(yb-ya)*(H-pt-pb);
+ el('rect',{x:pl,y:pt,width:W-pl-pr,height:H-pt-pb,fill:'none',stroke:'var(--line)'},svg);nice(xa,xb).forEach(v=>txt(svg,X(v),H-pb+15,fmtT(v),{'text-anchor':'middle','font-size':11}));nice(ya,yb).forEach(v=>txt(svg,pl-5,Y(v)+4,fmtT(v),{'text-anchor':'end','font-size':11}));
+ d.forEach(([x])=>el('line',{x1:X(x),x2:X(x),y1:pt,y2:H-pb,stroke:'var(--muted)','stroke-dasharray':'3 4','stroke-opacity':.45},svg));return [X,Y]}
+function regPts(svg,s,d,X,Y,W,H,pl,pr,pt,pb,r){const [xa,xb]=s.xr,[ya,yb]=s.yr;d.forEach((p,i)=>{const g=el('circle',{cx:X(p[0]),cy:Y(p[1]),r,fill:'var(--pt)',stroke:'var(--panel)','stroke-width':2,style:'cursor:move'},svg);
+ g.onpointerdown=ev=>{ev.stopPropagation();svg.setPointerCapture(ev.pointerId);svg.onpointermove=e=>{const rc=svg.getBoundingClientRect(),x=(e.clientX-rc.left)/rc.width*W,y=(e.clientY-rc.top)/rc.height*H;p[0]=r2(Math.max(0.1,Math.min(xb,xa+(x-pl)/(W-pl-pr)*(xb-xa))));p[1]=r2(Math.max(ya,Math.min(yb,yb-(y-pt)/(H-pt-pb)*(yb-ya))));render()};svg.onpointerup=()=>svg.onpointermove=null}})}
+function regTop(A,s,d,b){const W=640,H=270,pl=36,pr=16,pt=10,pb=26,[xa,xb]=s.xr;const [X,Y]=regFrame(A,s,d,W,H,pl,pr,pt,pb);
+ el('line',{x1:X(xa),y1:Y(s.truth*xa),x2:X(xb),y2:Y(s.truth*xb),stroke:'var(--true)','stroke-width':2,'stroke-dasharray':'6 4'},A);
+ el('line',{x1:X(xa),y1:Y(b*xa),x2:X(xb),y2:Y(b*xb),stroke:'var(--cur)','stroke-width':2},A);regPts(A,s,d,X,Y,W,H,pl,pr,pt,pb,6.5);
+ const L={mom:'Residuals, drawn thicker at larger x. Make the x-weighted residuals sum to zero.',ssr:'A square on each residual. Make the total area as small as possible.',mle:'Each point\'s own normal density of y given x, centred on the line. Make the product of the bar lengths as large as possible.'};
+ for(const m in L)$('l'+m).textContent=L[m]}
+function ovReg(B,s,d,b,ov){const W=380,H=230,pl=30,pr=10,pt=20,pb=24,[xa,xb]=s.xr;const [X,Y]=regFrame(B,s,d,W,H,pl,pr,pt,pb),ux=(W-pl-pr)/(xb-xa);
+ const id='clipr'+ov;const cp=el('clipPath',{id},el('defs',{},B));el('rect',{x:pl,y:pt,width:W-pl-pr,height:H-pt-pb},cp);const g=el('g',{'clip-path':`url(#${id})`},B);
+ el('line',{x1:X(xa),y1:Y(b*xa),x2:X(xb),y2:Y(b*xb),stroke:'var(--cur)','stroke-width':2},g);
+ d.forEach(([x,y])=>{const yh=b*x,e=y-yh;
+  if(ov==='mom')el('line',{x1:X(x),x2:X(x),y1:Y(yh),y2:Y(y),stroke:'var(--mom)','stroke-width':1+1.3*x},g);
+  if(ov==='ssr'){const w=Math.abs(Y(y)-Y(yh));el('rect',{x:X(x),y:Math.min(Y(y),Y(yh)),width:w,height:w,fill:'var(--ssr)','fill-opacity':.13,stroke:'var(--ssr)','stroke-opacity':.6},g)}
+  if(ov==='mle'){let p='';for(let i=0;i<=60;i++){const u=-3+6*i/60;p+=(i?'L':'M')+(X(x)+phi(u)*0.85*ux).toFixed(1)+' '+Y(yh+u).toFixed(1)}el('path',{d:p,fill:'var(--mle)','fill-opacity':.07,stroke:'var(--mle)','stroke-width':1.4},g);
+   el('line',{x1:X(x),x2:X(x)+phi(e)*0.85*ux,y1:Y(y),y2:Y(y),stroke:'var(--mle)','stroke-width':2.4},g)}});
+ regPts(B,s,d,X,Y,W,H,pl,pr,pt,pb,5);
+ const v={mom:['Σ xᵢ·residualᵢ = '+f3(d.reduce((a,[x,y])=>a+x*(y-b*x),0)),'mom'],ssr:['total area = '+f3(d.reduce((a,[x,y])=>a+(y-b*x)**2,0)),'ssr'],mle:['log-likelihood = '+f3(s.ll(d,b)),'mle']}[ov];
+ txt(B,W-pr,13,v[0],{'text-anchor':'end','font-size':11,fill:'var(--'+v[1]+')'})}
+
+function render(){const s=S[key],d=D[key],t=T[key],est=s.est(d);$('pval').textContent=f3(t);
+ strip(s,d,t);
+ const reg=s.kind==='reg';$('labA').textContent='Model vs truth: move the solid '+(reg?'line':'curve')+' to fit the data';
+ $('leg').innerHTML=`<span><svg width="26" height="8"><line x1="0" y1="4" x2="26" y2="4" stroke="var(--true)" stroke-width="2" stroke-dasharray="6 4"/></svg>true ${reg?'line':'distribution'} (${s.par} = ${s.truth})</span><span><svg width="26" height="8"><line x1="0" y1="4" x2="26" y2="4" stroke="${'var(--cur)'}" stroke-width="2"/></svg>${reg?'line':'distribution'} at the slider value</span>`;
+ const ssrF=reg?(b=>d.reduce((a,[x,y])=>a+(y-b*x)**2,0)):s.kind==='unif'?(th=>d.reduce((a,y)=>a+(y-th/2)**2,0)):(m=>d.reduce((a,y)=>a+(y-m)**2,0));
+ curve('pMom',x=>s.mom(d,x),s,t,est,'mom',{zero:1});curve('pSsr',ssrF,s,t,est,'ssr',{});
+ curve('pMle',x=>s.ll(d,x),s,t,est,'mle',{cliff:s.kind==='unif'?Math.max(...d):null});
+ const ll=s.ll(d,t);
+ $('mini').innerHTML=['mom','ssr','mle'].map(k=>`<span>${dot(k)} ${f3(est[k])}</span>`).join('')+`<span>${dot('true')} ${f3(s.truth)}</span>`;
+ $('tab').innerHTML=`<tr><th>Method</th><th style="text-align:right">At current ${s.par}</th><th style="text-align:right">Estimate</th><th></th></tr>`+
+ [['mom','Moments','condition',f3(s.mom(d,t))],['ssr','Least squares','SSR',f3(ssrF(t))],['mle','Max. likelihood','log-lik',Number.isFinite(ll)?f3(ll):'−∞']].map(([k,l,w,v])=>`<tr><td><span class="dot" style="background:var(--${k})"></span> ${l}</td><td class="num">${w} ${v}</td><td class="num">${f3(est[k])}</td><td><button class="btn" data-j="${k}" style="padding:2px 9px">go</button></td></tr>`).join('')+
+ `<tr><td><span class="dot" style="background:var(--true)"></span> True value</td><td></td><td class="num">${f3(s.truth)}</td><td></td></tr>`;
+ $('tab').querySelectorAll('button').forEach(bt=>bt.onclick=()=>setT(est[bt.dataset.j]));
+ let w='';if(s.kind==='unif'&&est.mom<Math.max(...d))w=`Moment estimate ${f3(est.mom)} is below the largest observation ${f3(Math.max(...d))}: impossible under the model.`;
+ if(key==='laplace'&&Math.abs(est.mom-est.mle)>0.3)w=`Mean ${f3(est.mom)} vs median ${f3(est.mle)}: the outlier pulls the mean, not the median.`;$('warn').textContent=w}
+
+for(const k in S){const b=document.createElement('button');b.textContent=S[k].name;b.dataset.k=k;b.onclick=()=>{key=k;setup()};$('pills').appendChild(b)}
+$('theta').oninput=e=>{T[key]=+e.target.value;render()};
+$('reset').onclick=()=>{D[key]=JSON.parse(JSON.stringify(S[key].data));render()};
+$('draw').onclick=()=>{D[key]=S[key].draw();render()};
+window.addEventListener('DOMContentLoaded',()=>tex(document.body));setup();
+
+// ===== tabs =====
+const TABS=[['t-est','1. One sample'],['t-rep','2. Repeated samples'],['t-mis','3. Misspecification'],['t-curv','4. Curvature = precision']];
+TABS.forEach(([id,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.t=id;b.onclick=()=>showTab(id);$('tabs').appendChild(b)});
+let built={};
+function showTab(id){TABS.forEach(([t])=>{$(t).hidden=t!==id});document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));
+ if(!built[id]){built[id]=1;if(id==='t-rep')repInit();if(id==='t-mis')misInit();if(id==='t-curv')curvInit()}tex(document.body)}
+
+// ===== shared helpers =====
+const sd=a=>{const m=mean(a);return Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1))};
+const quant=(a,q)=>{const b=[...a].sort((x,y)=>x-y);return b[Math.min(b.length-1,Math.max(0,Math.floor(q*(b.length-1))))]};
+function hist(svg,vals,lo,hi,col,truth,opt={}){svg.innerHTML='';const vb=svg.viewBox.baseVal,W=vb.width,H=vb.height,pl=14,pr=10,pt=18,pb=28,nb=opt.bins||36,bw=(hi-lo)/nb;
+ const c=new Array(nb).fill(0);vals.forEach(v=>{const i=Math.floor((v-lo)/bw);if(i>=0&&i<nb)c[i]++});
+ let ymax=Math.max(...c,1);let cv=null;if(opt.curve){const [m,s]=opt.curve;cv=[];for(let i=0;i<=200;i++){const x=lo+(hi-lo)*i/200;cv.push([x,vals.length*bw*phi((x-m)/s)/s])}ymax=Math.max(ymax,...cv.map(p=>p[1]))}ymax*=1.08;
+ const X=v=>pl+(v-lo)/(hi-lo)*(W-pl-pr),Y=v=>H-pb-v/ymax*(H-pt-pb);
+ el('line',{x1:pl,x2:W-pr,y1:H-pb,y2:H-pb,stroke:'var(--muted)'},svg);nice(lo,hi).forEach(v=>txt(svg,X(v),H-pb+15,fmtT(v),{'text-anchor':'middle','font-size':10}));
+ c.forEach((k,i)=>{if(k)el('rect',{x:X(lo+i*bw)+0.5,y:Y(k),width:Math.max(0,X(lo+bw)-X(lo)-1),height:H-pb-Y(k),fill:col,'fill-opacity':.55},svg)});
+ if(cv)el('path',{d:cv.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(''),fill:'none',stroke:'var(--ink)','stroke-width':1.8,'stroke-dasharray':'5 4'},svg);
+ el('line',{x1:X(truth),x2:X(truth),y1:pt,y2:H-pb,stroke:'var(--true)','stroke-width':2},svg);txt(svg,X(truth),pt-5,'true',{'text-anchor':'middle','font-size':10,fill:'var(--true)'});
+ const m=mean(vals);el('line',{x1:X(m),x2:X(m),y1:pt,y2:H-pb,stroke:col,'stroke-width':1.5,'stroke-dasharray':'4 3'},svg)}
+const stats=(v,t)=>{const m=mean(v),s=sd(v);return{m,b:m-t,s,r:Math.sqrt((m-t)**2+s*s)}};
+
+// ===== tab 2: repeated samples =====
+const xs=n=>Array.from({length:n},(_,i)=>0.5+3*i/(n-1));
+const REP={
+ normal:{name:'Normal mean',truth:1,gen:n=>Array.from({length:n},()=>1+rnorm()),est:d=>({mom:mean(d),ssr:mean(d),mle:mean(d)}),
+  note:'All three methods are the same estimator, so the three histograms are identical: unbiased, with SD \\(1/\\sqrt n\\).',tr:'Try: move n and watch all three histograms narrow together, like \\(1/\\sqrt n\\).'},
+ reg:{name:'Regression slope',truth:1,gen:n=>xs(n).map(x=>[x,x+rnorm()]),est:d=>{const b=d.reduce((s,[x,y])=>s+x*y,0)/d.reduce((s,[x])=>s+x*x,0);return{mom:b,ssr:b,mle:b}},
+  note:'Again one estimator, OLS, three ways: identical histograms, centred on the truth.',tr:'Try: compare with the normal mean. Same story; only the SD formula changes.'},
+ laplace:{name:'Laplace centre',truth:0,gen:n=>Array.from({length:n},()=>rlap()),est:d=>({mom:mean(d),ssr:mean(d),mle:median(d)}),
+  note:'Pure Laplace data (no planted outlier). Mean and median are both unbiased, but with fat tails the median (the MLE) is clearly less variable.',tr:'Try: compare the SD column. The median\'s SD is about 70% of the mean\'s.'},
+ unif:{name:'Uniform upper end',truth:5,gen:n=>Array.from({length:n},()=>5*rnd()),est:d=>({mom:2*mean(d),ssr:2*mean(d),mle:Math.max(...d)}),
+  note:'\\(2\\bar y\\) is unbiased but wide. The MLE \\(\\max_i y_i\\) is always below 5 (biased) but much tighter, and its RMSE is far smaller.',tr:'Try: raise n. The MLE histogram collapses towards 5 much faster than \\(2\\bar y\\): SD of order \\(1/n\\) rather than \\(1/\\sqrt n\\).'}};
+let repKey='laplace',repData=null;
+function repInit(){for(const k in REP){const b=document.createElement('button');b.textContent=REP[k].name;b.dataset.k=k;b.onclick=()=>{repKey=k;repRun()};$('repPills').appendChild(b)}
+ $('repHist').innerHTML=['mom','ssr','mle'].map(m=>`<div class="card panel"><h3>${dot(m)}${{mom:'Method of moments',ssr:'Least squares',mle:'Maximum likelihood'}[m]}</h3><svg id="rh${m}" viewBox="0 0 380 210"></svg></div>`).join('');
+ $('repN').oninput=()=>repRun();$('repGo').onclick=()=>repRun();repRun()}
+function repRun(){const r=REP[repKey],n=+$('repN').value;$('repNv').textContent=n;
+ document.querySelectorAll('#repPills button').forEach(b=>b.classList.toggle('on',b.dataset.k===repKey));
+ const E={mom:[],ssr:[],mle:[]};for(let i=0;i<1000;i++){const e=r.est(r.gen(n));for(const m in E)E[m].push(e[m])}
+ const all=[...E.mom,...E.mle];let lo=Math.min(quant(all,0.003),r.truth),hi=Math.max(quant(all,0.997),r.truth);const pad=(hi-lo)*0.08;lo-=pad;hi+=pad;
+ for(const m in E)hist($('rh'+m),E[m],lo,hi,`var(--${m})`,r.truth);
+ $('repTab').innerHTML='<tr><th>Method</th><th class="num">Mean</th><th class="num">Bias</th><th class="num">SD</th><th class="num">RMSE</th></tr>'+['mom','ssr','mle'].map(m=>{const s=stats(E[m],r.truth);return`<tr><td>${dot(m)} ${{mom:'Moments',ssr:'Least squares',mle:'Max. likelihood'}[m]}</td><td class="num">${f3(s.m)}</td><td class="num">${f3(s.b)}</td><td class="num">${f3(s.s)}</td><td class="num">${f3(s.r)}</td></tr>`}).join('');
+ $('repNote').innerHTML=r.note;$('repTry').innerHTML=r.tr;tex($('t-rep'))}
+
+// ===== tab 3: misspecification =====
+const MIS={
+ normal:{name:'Normal',gen:()=>rnorm(),pdf:u=>phi(u)},
+ laplace:{name:'Laplace',gen:()=>rlap(),pdf:u=>lap(u)},
+ contam:{name:'Normal + 10% outliers',gen:()=>rnd()<0.1?5*rnorm():rnorm(),pdf:u=>0.9*phi(u)+0.1*phi(u/5)/5},
+ skew:{name:'Skewed',gen:()=>{let v=0;while(!v)v=rnd();return -Math.log(v)-1},pdf:u=>u<-1?0:Math.exp(-(u+1))}};
+const MISV={normal:'The truth is normal, so the <b>normal model is right</b>: the mean is centred, the most precise, and its SE is honest. The Laplace researcher is still centred, but uses a noisier estimator and <b>understates</b> its uncertainty: their likelihood believes the median is as precise as it would be under fat tails.',
+ laplace:'The truth is Laplace, so the <b>Laplace model is right</b>: the median is centred, more precise, and its SE is honest. The normal researcher is centred and their SE is even honest, but they picked the <b>less precise</b> estimator.',
+ contam:'<b>Neither model is right.</b> Both estimates are centred (the truth is symmetric). The median is much more precise, so the "wrong" Laplace model wins on precision, but it <b>understates</b> its uncertainty. The normal researcher\'s mean is noisy, yet they report that honestly.',
+ skew:'The truth is <b>skewed</b>, and now the Laplace model fails badly: the median targets the median of the distribution, not its mean, so it is <b>biased</b>, and the bias does not shrink with \\(n\\) (it is inconsistent). The normal model is still wrong too, but the mean is centred on \\(\\mu\\) and its SE is honest: the normal likelihood only needs the mean to be right.'};
+let misKey='normal';
+function misInit(){for(const k in MIS){const b=document.createElement('button');b.textContent=MIS[k].name;b.dataset.k=k;b.onclick=()=>{misKey=k;misRun(false)};$('misPills').appendChild(b)}
+ $('misN').oninput=()=>misRun(true);$('misGo').onclick=()=>misRun(true);misRun(true)}
+let misRes={};
+function misSim(k,n){const M=MIS[k],mE=[],dE=[],mS=[],dS=[];for(let r=0;r<1000;r++){const d=Array.from({length:n},M.gen),m=mean(d),md=median(d);mE.push(m);dE.push(md);
+  mS.push(Math.sqrt(mean(d.map(v=>(v-m)**2)))/Math.sqrt(n));dS.push(mean(d.map(v=>Math.abs(v-md)))/Math.sqrt(n))}
+ return{mE,dE,s1:stats(mE,0),s2:stats(dE,0),se1:mean(mS),se2:mean(dS)}}
+function misRun(resim){const M=MIS[misKey],n=+$('misN').value;$('misNv').textContent=n;$('misNs').textContent=n;
+ document.querySelectorAll('#misPills button').forEach(b=>b.classList.toggle('on',b.dataset.k===misKey));
+ if(resim||!misRes.normal){misRes={};for(const k in MIS)misRes[k]=misSim(k,n)}
+ const big=Array.from({length:20000},M.gen),bm=mean(big),bmed=median(big),sig=Math.sqrt(mean(big.map(v=>(v-bm)**2))),bb=mean(big.map(v=>Math.abs(v-bmed)));
+ const svg=$('misDens');svg.innerHTML='';const W=640,base=145,a=-5,b=5,X=v=>20+(v-a)/(b-a)*(W-32);
+ el('line',{x1:20,x2:W-12,y1:base,y2:base,stroke:'var(--muted)'},svg);nice(a,b).forEach(v=>txt(svg,X(v),base+16,fmtT(v),{'text-anchor':'middle','font-size':11}));
+ const path=f=>{let p='';for(let i=0;i<=400;i++){const x=a+(b-a)*i/400;p+=(i?'L':'M')+X(x).toFixed(1)+' '+(base-Math.min(f(x),1)*125).toFixed(1)}return p};
+ el('path',{d:path(M.pdf)+`L${X(b)} ${base}L${X(a)} ${base}Z`,fill:'var(--true)','fill-opacity':.08},svg);
+ el('path',{d:path(u=>phi((u-bm)/sig)/sig),fill:'none',stroke:'var(--ssr)','stroke-width':2},svg);el('path',{d:path(u=>lap((u-bmed)/bb)/bb),fill:'none',stroke:'var(--mom)','stroke-width':2},svg);
+ el('path',{d:path(M.pdf),fill:'none',stroke:'var(--true)','stroke-width':2.4,'stroke-dasharray':'6 4'},svg);
+ el('line',{x1:X(0),x2:X(0),y1:10,y2:base,stroke:'var(--true)','stroke-opacity':.6},svg);txt(svg,X(0)+4,20,'μ = 0 (mean)',{'font-size':11,fill:'var(--true)'});
+ if(misKey==='skew'){el('line',{x1:X(bmed),x2:X(bmed),y1:28,y2:base,stroke:'var(--mom)','stroke-dasharray':'4 3'},svg);txt(svg,X(bmed)-4,38,'median',{'text-anchor':'end','font-size':11,fill:'var(--mom)'})}
+ const R=misRes[misKey],all=[...R.mE,...R.dE,0];let L=Math.max(...[quant(all,0.002),quant(all,0.998)].map(Math.abs))*1.15;
+ hist($('misH1'),R.mE,-L,L,'var(--ssr)',0,{curve:[R.s1.m,R.se1]});hist($('misH2'),R.dE,-L,L,'var(--mom)',0,{curve:[R.s2.m,R.se2]});
+ $('misVerdict').innerHTML=MISV[misKey];
+ const good=t=>`<span class="ok">✓ ${t}</span>`,bad=t=>`<span class="no">✗ ${t}</span>`;
+ const cell=(st,se,best)=>{const c=Math.abs(st.b)<st.s/3?good('centred'):bad(`biased (${st.b>0?'+':''}${st.b.toFixed(2)})`);
+  const p=st.s<=1.1*best?good('precise'):bad(`noisier (SD +${Math.round(100*(st.s/best-1))}%)`);
+  const h=Math.abs(se/st.s-1)<0.15?good('honest SE'):bad(`SE ${se<st.s?'too small':'too large'} (${Math.round(100*se/st.s)}%)`);return`${c}<br>${p}<br>${h}`};
+ $('misGrid').innerHTML='<tr><th>True distribution</th><th>'+dot('ssr')+' Assume normal (mean)</th><th>'+dot('mom')+' Assume Laplace (median)</th></tr>'+
+  Object.keys(MIS).map(k=>{const r=misRes[k],best=Math.min(r.s1.s,r.s2.s);return`<tr class="${k===misKey?'sel':''}"><td><b>${MIS[k].name}</b></td><td>${cell(r.s1,r.se1,best)}</td><td>${cell(r.s2,r.se2,best)}</td></tr>`}).join('');
+ tex($('t-mis'))}
+
+// ===== tab 4: curvature =====
+const CUR={mean:{name:'Normal mean',par:'μ',truth:1,gen:n=>Array.from({length:n},()=>1+rnorm()),est:d=>mean(d),info:d=>d.length,ll:(d,t)=>d.reduce((s,y)=>s-0.5*(y-t)**2-0.5*LN2PI,0),
+  f:'Here \\(\\ell(\\mu)=-\\tfrac12\\sum_i(y_i-\\mu)^2+\\text{const}\\), so \\(-\\ell\'\'=n\\) and \\(\\text{SE}=1/\\sqrt n\\) (with \\(\\sigma=1\\)): the familiar \\(\\sigma/\\sqrt n\\).'},
+ reg:{name:'Regression slope',par:'β',truth:1,gen:n=>xs(n).map(x=>[x,x+rnorm()]),est:d=>d.reduce((s,[x,y])=>s+x*y,0)/d.reduce((s,[x])=>s+x*x,0),info:d=>d.reduce((s,[x])=>s+x*x,0),ll:(d,b)=>d.reduce((s,[x,y])=>s-0.5*(y-b*x)**2-0.5*LN2PI,0),
+  f:'Here \\(-\\ell\'\'=\\sum_i x_i^2\\), so \\(\\text{SE}=1/\\sqrt{\\sum_i x_i^2}\\): exactly the OLS formula \\(\\sigma^2(X\'X)^{-1}\\) with \\(\\sigma=1\\). More spread in \\(x\\) means more curvature and a more precise slope.'}};
+let curKey='mean',curData=null;
+function curvInit(){for(const k in CUR){const b=document.createElement('button');b.textContent=CUR[k].name;b.dataset.k=k;b.onclick=()=>{curKey=k;curData=null;curvRun()};$('curvPills').appendChild(b)}
+ $('curvN').oninput=()=>{curData=null;curvRun()};$('curvGo').onclick=()=>{curData=null;curvRun()};curvRun()}
+function curvRun(){const C=CUR[curKey],n=+$('curvN').value;$('curvNv').textContent=n;
+ document.querySelectorAll('#curvPills button').forEach(b=>b.classList.toggle('on',b.dataset.k===curKey));
+ if(!curData)curData=C.gen(n);const d=curData,th=C.est(d),I=C.info(d),se=1/Math.sqrt(I),lmax=C.ll(d,th);
+ // log-likelihood plot (fixed axis around truth)
+ const svg=$('curvLL');svg.innerHTML='';const W=380,H=250,pl=40,pr=10,pt=14,pb=30,a=C.truth-1.6,b=C.truth+1.6,ylo=-6,yhi=0.4;
+ const X=v=>pl+(v-a)/(b-a)*(W-pl-pr),Y=v=>pt+(yhi-v)/(yhi-ylo)*(H-pt-pb);
+ el('rect',{x:pl,y:pt,width:W-pl-pr,height:H-pt-pb,fill:'none',stroke:'var(--line)'},svg);
+ [-6,-4,-2,0].forEach(v=>{el('line',{x1:pl,x2:W-pr,y1:Y(v),y2:Y(v),stroke:'var(--grid)'},svg);txt(svg,pl-5,Y(v)+4,String(v),{'text-anchor':'end','font-size':10})});
+ nice(a,b).forEach(v=>txt(svg,X(v),H-pb+14,fmtT(v),{'text-anchor':'middle','font-size':10}));txt(svg,(pl+W-pr)/2,H-3,C.par,{'text-anchor':'middle','font-size':11});
+ el('rect',{x:X(th-se),y:pt,width:X(th+se)-X(th-se),height:H-pt-pb,fill:'var(--mle)','fill-opacity':.1},svg);
+ el('line',{x1:pl,x2:W-pr,y1:Y(-0.5),y2:Y(-0.5),stroke:'var(--muted)','stroke-dasharray':'3 3'},svg);txt(svg,W-pr-4,Y(-0.5)-4,'−½',{'text-anchor':'end','font-size':11});
+ let p='',pen=false;for(let i=0;i<=600;i++){const t=a+(b-a)*i/600,v=C.ll(d,t)-lmax;if(v<ylo){pen=false;continue}p+=(pen?'L':'M')+X(t).toFixed(1)+' '+Y(v).toFixed(1);pen=true}el('path',{d:p,fill:'none',stroke:'var(--mle)','stroke-width':2.4},svg);
+ el('line',{x1:X(C.truth),x2:X(C.truth),y1:pt,y2:H-pb,stroke:'var(--true)','stroke-width':1.5,'stroke-opacity':.7},svg);
+ el('line',{x1:X(th-se),x2:X(th+se),y1:Y(-0.5),y2:Y(-0.5),stroke:'var(--mle)','stroke-width':3},svg);
+ txt(svg,X(th+se)+6,Y(-0.5)+14,'± 1 SE',{'text-anchor':'start','font-size':11,fill:'var(--mle)'});
+ // repeated samples
+ const E=[];for(let r=0;r<1000;r++)E.push(C.est(C.gen(n)));const L=Math.max(4*se,quant(E.map(v=>Math.abs(v-C.truth)),0.998)*1.1);
+ hist($('curvH'),E,C.truth-L,C.truth+L,'var(--mle)',C.truth,{curve:[C.truth,se]});
+ $('curvTab').innerHTML=`<tr><td>Estimate \\(\\hat${C.par==='μ'?'\\mu':'\\beta'}\\)</td><td class="num">${f3(th)}</td></tr><tr><td>Curvature \\(-\\ell''(\\hat\\theta)\\)</td><td class="num">${f3(I)}</td></tr><tr><td>SE from curvature, \\(1/\\sqrt{-\\ell''}\\)</td><td class="num">${f3(se)}</td></tr><tr><td>Actual SD across 1,000 samples</td><td class="num">${f3(sd(E))}</td></tr><tr><td>95% interval \\(\\hat\\theta\\pm1.96\\,\\text{SE}\\)</td><td class="num">[${f3(th-1.96*se)}, ${f3(th+1.96*se)}]</td></tr>`;
+ const lg=lmax/Math.LN10,ex=Math.floor(lg),mant=Math.pow(10,lg-ex);
+ $('curvLogs').innerHTML=`Why logs: the likelihood itself at its peak is \\(L=${mant.toFixed(1)}\\times10^{${ex}}\\). It is a product of ${n} numbers below one, so it shrinks towards zero as \\(n\\) grows; taking logs turns the product into a sum.`;
+ $('curvFormula').innerHTML=C.f;tex($('t-curv'))}
+showTab('t-est');
+
+</script>
+</body>
+</html>
