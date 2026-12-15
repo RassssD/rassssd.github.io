@@ -319,6 +319,16 @@ a:hover {
   margin-top: 0.5rem;
 }
 
+.paper-text p:first-child,
+.abstract-text p:first-child {
+  margin-top: 0;
+}
+
+.paper-text p:last-child,
+.abstract-text p:last-child {
+  margin-bottom: 0;
+}
+
 .paper-body {
   display: flex;
   align-items: flex-start;

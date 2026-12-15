@@ -1,0 +1,16 @@
+# rassssd.github.io
+
+Personal academic site, built by GitHub Pages (Jekyll 3, kramdown, theme minima). No local Jekyll here: changes are verified on the live site after pushing to `main`. See `ROADMAP.md` for history and known issues.
+
+kramdown, not Pandoc: no `:::` fenced divs. Use plain HTML tags for layout.
+
+## Adding or editing a research project
+
+Do not edit `pages/research.md` by hand for this. Each project is one file in `_research/`:
+
+1. Copy `_research/_TEMPLATE.md.txt` to `_research/<short-name>.md` (the `.md` ending is required).
+2. Fill in the front matter. `section` is `working` or `older`. Order within a section is by `started` (newest first), so use it to control position.
+3. The body below the front matter is the short description shown next to the figure (Markdown).
+4. Put the figure in `resources/images/` and PDFs in `resources/papers/`, and point `image` / `pdf` / `links` at them. Files placed inside `_research/` are not published.
+
+Rendering: `pages/research.md` loops over `site.research` per section and calls `_includes/paper.html` for each card. Card styles are the `.paper*` rules in `assets/css/styles.css`. The collection is declared in `_config.yml` with `output: false`, so projects get no pages of their own.

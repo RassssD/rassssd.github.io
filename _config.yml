@@ -13,3 +13,13 @@ mathjax: true
 
 # Visitor analytics via GoatCounter (free, cookie-free).
 goatcounter: rasmusduret
+
+# Research projects: one file per project in _research/, rendered by
+# pages/research.md via _includes/paper.html. Not output as separate pages.
+collections:
+  research:
+    output: false
+
+# Notes for maintainers/agents, not part of the site.
+exclude:
+  - CLAUDE.md

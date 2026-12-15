@@ -1,0 +1,22 @@
+---
+# See CLAUDE.md at the repo root for how this folder is used.
+# Copy this file to _research/<short-name>.md (must end in .md) and fill in.
+# Delete any optional field you don't need.
+
+title: "Paper title"
+section: working            # working = "Working papers", older = "Older papers"
+badge: Working paper        # small label above the title
+started: 2026-12-01         # sorting only: newest first within each section
+authors: "Rasmus Duret, with Co-Author"   # optional
+status: "very early-stage"  # optional, shown in italics after the authors
+year: May 2023              # optional, shown under the title
+pdf: /resources/papers/file.pdf   # optional, makes the title a link
+links:                      # optional link chips
+  - label: Slides
+    url: /resources/papers/slides.pdf
+image: /resources/images/figure.png   # optional; put the figure in resources/images/
+image_alt: "Describe the figure"
+abstract: >-                # optional, shown in an expandable "Abstract" chip
+  Abstract text. Can span several lines; blank line = new paragraph.
+---
+Short description shown next to the figure. Markdown works: *italic*, **bold**, [links](https://example.com).

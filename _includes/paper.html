@@ -1,0 +1,22 @@
+{%- comment -%} Renders one research project from _research/. Usage: {% include paper.html paper=doc %} {%- endcomment -%}
+{%- assign p = include.paper -%}
+<div class="paper">
+  {% if p.badge %}<span class="paper-badge">{{ p.badge }}</span>{% endif %}
+  <div class="paper-title">{% if p.pdf %}<a href="{{ p.pdf }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</div>
+  {% if p.authors %}<div class="paper-authors">{{ p.authors }}{% if p.status %} <span class="paper-status">({{ p.status }})</span>{% endif %}</div>{% endif %}
+  {% if p.year %}<div class="paper-year">{{ p.year }}</div>{% endif %}
+  {% if p.links or p.abstract %}
+  <div class="paper-links">
+    {% for link in p.links %}<a href="{{ link.url }}">{{ link.label }}</a>
+    {% endfor %}
+    {% if p.abstract %}<details>
+      <summary>Abstract</summary>
+      <div class="abstract-text">{{ p.abstract | markdownify }}</div>
+    </details>{% endif %}
+  </div>
+  {% endif %}
+  <div class="paper-body">
+    <div class="paper-text">{{ p.content | markdownify }}</div>
+    {% if p.image %}<img src="{{ p.image }}" alt="{{ p.image_alt | default: p.title | escape }}" class="paper-image">{% endif %}
+  </div>
+</div>
