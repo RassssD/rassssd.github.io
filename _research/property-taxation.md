@@ -1,10 +1,10 @@
 ---
-title: "Scarcity Turns a Property Tax from a Wealth Levy into a Consumption Tax"
+title: "Who Pays Which Property Taxes?"
 section: working
 badge: Working paper
 started: 2026-09-01
 authors: "Rasmus Duret"
-status: "early-stage, theory"
+status: "MRes paper"
 image: /resources/images/PropertyTax_capitalisation.png
 image_alt: "Capitalised share of a recurring property tax against housing supply: about 79% in the textbook model, 34% with deposit-constrained buyers at reference supply, falling to 17% with 30% less supply"
 abstract: >-
