@@ -14,3 +14,7 @@ Do not edit `pages/research.md` by hand for this. Each project is one file in `_
 4. Put the figure in `resources/images/` and PDFs in `resources/papers/`, and point `image` / `pdf` / `links` at them. Files placed inside `_research/` are not published.
 
 Rendering: `pages/research.md` loops over `site.research` per section and calls `_includes/paper.html` for each card. Card styles are the `.paper*` rules in `assets/css/styles.css`. The collection is declared in `_config.yml` with `output: false`, so projects get no pages of their own.
+
+## Layout
+
+The site column is 800px. A page with `wide: true` in its front matter (currently only `pages/research.md`) gets 1040px, nav included, via `body.wide` in `assets/css/styles.css`. Research cards show text beside the figure (45/55) and stack the figure below the text under 700px. Figures look best exported at about 3:2.

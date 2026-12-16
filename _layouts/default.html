@@ -11,7 +11,7 @@
     <link rel="alternate" type="application/atom+xml" title="{{ site.description }}" href="/feed.xml">
 </head>
 
-<body>
+<body{% if page.wide %} class="wide"{% endif %}>
     <nav class="topnav">
         <div class="nav-container">
             <a href="/" class="nav-brand">

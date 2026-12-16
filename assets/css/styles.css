@@ -16,6 +16,13 @@ main {
   padding: 0 1.5rem 4rem;
 }
 
+/* Pages with `wide: true` in their front matter (e.g. research) get a wider
+   column, nav included so its edges line up with the content. */
+body.wide main,
+body.wide .nav-container {
+  max-width: 1040px;
+}
+
 /* Homepage hero: intro + research text on the left, smaller fixed-size
    photo on the right. */
 .hero {

@@ -17,6 +17,6 @@
   {% endif %}
   <div class="paper-body">
     <div class="paper-text">{{ p.content | markdownify }}</div>
-    {% if p.image %}<a href="{{ p.image }}" class="paper-image-link" title="Open full size"><img src="{{ p.image }}" alt="{{ p.image_alt | default: p.title | escape }}" class="paper-image"></a>{% endif %}
+    {% if p.image %}<a href="{{ p.image }}" class="paper-image-link" title="Open full size"><img src="{{ p.image }}" alt="{{ p.image_alt | default: p.title | escape }}" class="paper-image" loading="lazy"></a>{% endif %}
   </div>
 </div>
