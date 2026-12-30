@@ -27,6 +27,7 @@ Running log of bugs, in-progress features, and ideas for rassssd.github.io. Not 
 - Publications gallery for papers/slides (thumbnail + inline viewer instead of plain external links) — flagged as a "maybe later" idea, not started. For now, plain external links to PDFs are fine.
 - Estonia fertility paper could move to a lighter "Work in Progress" card style (title + one-liner, no link chips) instead of a full "Working paper" card, since it has no public paper/data link yet — mentioned to Rasmus, not yet actioned.
 
+- [x] Homepage gets a generated "Current work" list; research buttons restyled after marcobellifemine.com (2026-12-30).
 - [x] Research cards simplified (2026-12-30): card shows title, authors and a two-line description; abstract and figure moved together into one expandable panel.
 - [x] Research page is now data-driven (2026-12-15): each project is one file in `_research/` (a Jekyll collection, `output: false`), rendered by `_includes/paper.html` and looped over in `pages/research.md` by `section` (working/older), newest `started` date first. Copy `_research/_TEMPLATE.md.txt` to add a project. Figures stay in `resources/images/` (static files inside a non-output collection aren't published).
 

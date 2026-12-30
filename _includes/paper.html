@@ -1,30 +1,34 @@
 {%- comment -%}
 Renders one research project from _research/. Usage: {% include paper.html paper=doc %}
-The card shows badge, title, authors, year, a short description and link chips.
-The abstract and figure are folded into one expandable panel (labelled
-"Abstract", or "Figure" when there is no abstract).
+The card shows badge, title, authors, year, a short description and a row of
+small buttons. The abstract and figure share one fold-out panel, toggled by the
+"abstract" button (labelled "figure" when there is no abstract). The toggle is a
+visually hidden checkbox + label, so it needs no JavaScript.
 {%- endcomment -%}
 {%- assign p = include.paper -%}
-<div class="paper">
+{%- assign toggle_id = "panel-" | append: p.slug -%}
+<div class="paper" id="{{ p.slug }}">
+  {% if p.abstract or p.image %}<input type="checkbox" class="paper-toggle" id="{{ toggle_id }}">{% endif %}
   {% if p.badge %}<span class="paper-badge">{{ p.badge }}</span>{% endif %}
   <div class="paper-title">{% if p.pdf %}<a href="{{ p.pdf }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</div>
   {% if p.authors %}<div class="paper-authors">{{ p.authors }}{% if p.status %} <span class="paper-status">({{ p.status }})</span>{% endif %}</div>{% endif %}
   {% if p.year %}<div class="paper-year">{{ p.year }}</div>{% endif %}
   {% assign desc = p.content | strip %}{% if desc != "" %}<div class="paper-desc">{{ desc | markdownify }}</div>{% endif %}
-  {% if p.links or p.abstract or p.image %}
+  {% if p.pdf or p.links or p.abstract or p.image %}
   <div class="paper-links">
-    {% if p.abstract or p.image %}<details>
-      <summary>{% if p.abstract %}Abstract{% else %}Figure{% endif %}</summary>
-      <div class="paper-panel">
-        {% if p.abstract %}<div class="abstract-text">{{ p.abstract | markdownify }}</div>{% endif %}
-        {% if p.image %}<figure class="paper-figure">
-          <a href="{{ p.image }}" class="paper-image-link" title="Open full size"><img src="{{ p.image }}" alt="{{ p.image_alt | default: p.title | escape }}" class="paper-image" loading="lazy"></a>
-          {% if p.caption %}<figcaption>{{ p.caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>{% endif %}
-        </figure>{% endif %}
-      </div>
-    </details>{% endif %}
-    {% for link in p.links %}<a href="{{ link.url }}">{{ link.label }}</a>
+    {% if p.abstract or p.image %}<label for="{{ toggle_id }}" class="paper-btn paper-btn-toggle">{% if p.abstract %}abstract{% else %}figure{% endif %}<span class="paper-btn-icon" aria-hidden="true">+</span></label>{% endif %}
+    {% if p.pdf %}<a href="{{ p.pdf }}" class="paper-btn">paper</a>{% endif %}
+    {% for link in p.links %}<a href="{{ link.url }}" class="paper-btn">{{ link.label | downcase }}</a>
     {% endfor %}
+  </div>
+  {% endif %}
+  {% if p.abstract or p.image %}
+  <div class="paper-panel">
+    {% if p.abstract %}<div class="abstract-text">{{ p.abstract | markdownify }}</div>{% endif %}
+    {% if p.image %}<figure class="paper-figure">
+      <a href="{{ p.image }}" class="paper-image-link" title="Open full size"><img src="{{ p.image }}" alt="{{ p.image_alt | default: p.title | escape }}" class="paper-image" loading="lazy"></a>
+      {% if p.caption %}<figcaption>{{ p.caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>{% endif %}
+    </figure>{% endif %}
   </div>
   {% endif %}
 </div>

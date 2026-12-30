@@ -60,23 +60,33 @@ body.wide .nav-container {
   }
 }
 
-/* Homepage: Education / Experience side by side */
-.two-col {
-  display: flex;
-  gap: 3rem;
-  margin-bottom: 1.5rem;
+/* Homepage: current work list, generated from _research/ */
+.current-work {
+  margin-top: 2.5rem;
 }
 
-.two-col > div {
-  flex: 1 1 0;
-  min-width: 0;
+.current-work ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.75rem;
 }
 
-@media (max-width: 640px) {
-  .two-col {
-    flex-direction: column;
-    gap: 0;
-  }
+.current-work li {
+  margin-bottom: 0.6rem;
+  line-height: 1.5;
+}
+
+.current-work li a {
+  font-weight: 500;
+}
+
+.current-work-authors {
+  color: #718096;
+  font-size: 0.95rem;
+}
+
+.current-work-more {
+  font-size: 0.9rem;
 }
 
 /* Typography */
@@ -223,6 +233,7 @@ a:hover {
 
 /* Research page: paper cards */
 .paper {
+  position: relative;
   margin-bottom: 2.5rem;
   padding-bottom: 2rem;
   border-bottom: 1px solid #e2e8f0;
@@ -267,59 +278,69 @@ a:hover {
   margin-bottom: 0.6rem;
 }
 
+/* Button row, styled after marcobellifemine.com: small lowercase outline
+   buttons in muted blue; the abstract button's + turns into x when open. */
 .paper-links {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 5px;
   flex-wrap: wrap;
-  margin-bottom: 0.75rem;
+  margin-top: 0.5rem;
 }
 
-.paper-links a {
-  font-size: 0.85rem;
-  padding: 0.25rem 0.65rem;
-  border: 1px solid #cbd5e0;
-  border-radius: 4px;
-  color: #4a5568;
+.paper-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #5088a4;
+  background: transparent;
+  border: 1px solid rgba(80, 136, 164, 0.35);
+  border-radius: 5px;
   text-decoration: none;
-}
-
-.paper-links a:hover {
-  border-bottom: 1px solid #2b6cb0;
-  border-color: #2b6cb0;
-  color: #2b6cb0;
-}
-
-.paper-links details {
-  display: inline-block;
-}
-
-.paper-links summary {
   cursor: pointer;
-  font-size: 0.85rem;
-  padding: 0.25rem 0.65rem;
-  border: 1px solid #cbd5e0;
-  border-radius: 4px;
-  color: #4a5568;
-  list-style: none;
+  user-select: none;
+  transition: background-color 0.15s, border-color 0.15s;
 }
 
-.paper-links summary::-webkit-details-marker {
-  display: none;
+.paper-btn:hover {
+  color: #5088a4;
+  background: rgba(80, 136, 164, 0.08);
+  border-color: rgba(80, 136, 164, 0.6);
+  border-bottom: 1px solid rgba(80, 136, 164, 0.6);
 }
 
-.paper-links summary:hover {
-  border-color: #2b6cb0;
-  color: #2b6cb0;
+.paper-btn-icon {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 0.8rem;
+  line-height: 1;
+  transition: transform 0.25s ease;
 }
 
-.paper-links details[open] {
-  /* Open panel takes the full row; other chips wrap below it. */
-  flex-basis: 100%;
+/* Hidden checkbox that drives the fold-out panel (kept focusable). */
+.paper-toggle {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
 }
 
-.paper-links details[open] summary {
-  margin-bottom: 0.75rem;
+.paper-toggle:focus-visible ~ .paper-links .paper-btn-toggle {
+  outline: 2px solid #5088a4;
+  outline-offset: 2px;
+}
+
+.paper-toggle:checked ~ .paper-links .paper-btn-toggle {
+  background: rgba(80, 136, 164, 0.1);
+  border-color: rgba(80, 136, 164, 0.55);
+}
+
+.paper-toggle:checked ~ .paper-links .paper-btn-icon {
+  transform: rotate(45deg);
 }
 
 .paper-desc {
@@ -334,9 +355,18 @@ a:hover {
 
 /* Expanded panel: abstract beside the figure, stacked on narrow screens. */
 .paper-panel {
-  display: flex;
+  display: none;
   align-items: flex-start;
   gap: 1.5rem;
+  margin-top: 10px;
+  padding: 14px 18px;
+  background: #f8fafb;
+  border: 1px solid #e7ecf1;
+  border-radius: 6px;
+}
+
+.paper-toggle:checked ~ .paper-panel {
+  display: flex;
 }
 
 .abstract-text {
@@ -344,9 +374,7 @@ a:hover {
   min-width: 0;
   font-size: 0.9rem;
   color: #4a5568;
-  line-height: 1.6;
-  padding-left: 0.75rem;
-  border-left: 2px solid #e2e8f0;
+  line-height: 1.65;
 }
 
 .abstract-text p:first-child {
