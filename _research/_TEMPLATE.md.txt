@@ -5,7 +5,7 @@
 
 title: "Paper title"
 section: working            # working = "Working papers", older = "Older papers"
-badge: Working paper        # small label above the title
+badge: MSc dissertation     # optional label above the title; skip if the section heading already says it
 started: 2026-12-01         # sorting only: newest first within each section
 authors: "Rasmus Duret, with Co-Author"   # optional
 status: "very early-stage"  # optional, shown in italics after the authors

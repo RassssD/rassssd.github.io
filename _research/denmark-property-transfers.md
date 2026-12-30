@@ -1,7 +1,6 @@
 ---
 title: "Keeping It in the Family: Frozen Property Valuations and Intergenerational Transfers in Denmark"
 section: working
-badge: Working paper
 started: 2026-12-01
 authors: "Rasmus Duret, with Ethan Ward and Boris Beyen"
 status: "very early-stage, currently getting data access"

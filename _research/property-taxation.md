@@ -1,7 +1,6 @@
 ---
 title: "Who Pays Which Property Taxes?"
 section: working
-badge: Working paper
 started: 2026-09-01
 authors: "Rasmus Duret"
 status: "MRes paper"

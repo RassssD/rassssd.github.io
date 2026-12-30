@@ -1,7 +1,6 @@
 ---
 title: "Cradles and Cash: Lessons from Estonia's Law of Large Families"
 section: working
-badge: Working paper
 started: 2026-02-01
 authors: "Rasmus Duret, with David Seim"
 status: "very early-stage, currently getting data access"
