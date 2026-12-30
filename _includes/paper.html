@@ -1,6 +1,6 @@
 {%- comment -%}
 Renders one research project from _research/. Usage: {% include paper.html paper=doc %}
-The card shows badge, title, authors, year, a short description and a row of
+The card shows badge, title, co-authors, year, a short description and a row of
 small buttons. The abstract and figure share one fold-out panel, toggled by the
 "abstract" button (labelled "figure" when there is no abstract). The toggle is a
 visually hidden checkbox + label, so it needs no JavaScript.
@@ -11,7 +11,7 @@ visually hidden checkbox + label, so it needs no JavaScript.
   {% if p.abstract or p.image %}<input type="checkbox" class="paper-toggle" id="{{ toggle_id }}">{% endif %}
   {% if p.badge %}<span class="paper-badge">{{ p.badge }}</span>{% endif %}
   <div class="paper-title">{% if p.pdf %}<a href="{{ p.pdf }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</div>
-  {% if p.authors %}<div class="paper-authors">{{ p.authors }}{% if p.status %} <span class="paper-status">({{ p.status }})</span>{% endif %}</div>{% endif %}
+  {% if p.coauthors %}<div class="paper-authors">with {{ p.coauthors }}{% if p.status %} <span class="paper-status">({{ p.status }})</span>{% endif %}</div>{% elsif p.status %}<div class="paper-authors"><span class="paper-status">{{ p.status }}</span></div>{% endif %}
   {% if p.year %}<div class="paper-year">{{ p.year }}</div>{% endif %}
   {% assign desc = p.content | strip %}{% if desc != "" %}<div class="paper-desc">{{ desc | markdownify }}</div>{% endif %}
   {% if p.pdf or p.links or p.abstract or p.image %}

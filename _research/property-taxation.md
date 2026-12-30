@@ -2,7 +2,6 @@
 title: "Who Pays Which Property Taxes?"
 section: working
 started: 2026-09-01
-authors: "Rasmus Duret"
 status: "MRes paper"
 image: /resources/images/PropertyTax_capitalisation.png
 image_alt: "Capitalised share of a recurring property tax against housing supply: about 79% in the textbook model, 34% with deposit-constrained buyers at reference supply, falling to 17% with 30% less supply"

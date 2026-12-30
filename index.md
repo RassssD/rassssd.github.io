@@ -15,8 +15,8 @@ layout: default
 <div class="current-work">
   <h3>Current work</h3>
   <ul>
-    {% for p in current %}{% assign coauthors = p.authors | remove_first: "Rasmus Duret, " | remove_first: "Rasmus Duret" | strip %}
-    <li><a href="/pages/research.html#{{ p.slug }}">{{ p.title }}</a>{% if coauthors != "" %} <span class="current-work-authors">({{ coauthors }})</span>{% endif %}</li>
+    {% for p in current %}
+    <li><a href="/pages/research.html#{{ p.slug }}">{{ p.title }}</a>{% if p.coauthors %} <span class="current-work-authors">(with {{ p.coauthors }})</span>{% endif %}</li>
     {% endfor %}
   </ul>
   <a href="/pages/research.html" class="current-work-more">All research &rarr;</a>

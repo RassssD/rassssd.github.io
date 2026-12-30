@@ -7,8 +7,8 @@ title: "Paper title"
 section: working            # working = "Working papers", older = "Older papers"
 badge: MSc dissertation     # optional label above the title; skip if the section heading already says it
 started: 2026-12-01         # sorting only: newest first within each section
-authors: "Rasmus Duret, with Co-Author"   # optional
-status: "very early-stage"  # optional, shown in italics after the authors
+coauthors: "Co-Author One and Co-Author Two"   # optional, shown as "with ..."; leave out for solo work
+status: "very early-stage"  # optional, shown in italics after the co-authors
 year: May 2023              # optional, shown under the title
 pdf: /resources/papers/file.pdf   # optional, makes the title a link
 links:                      # optional link chips

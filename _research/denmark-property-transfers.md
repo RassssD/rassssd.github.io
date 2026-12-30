@@ -2,7 +2,7 @@
 title: "Keeping It in the Family: Frozen Property Valuations and Intergenerational Transfers in Denmark"
 section: working
 started: 2026-12-01
-authors: "Rasmus Duret, with Ethan Ward and Boris Beyen"
+coauthors: "Ethan Ward and Boris Beyen"
 status: "very early-stage, currently getting data access"
 image: /resources/images/Denmark_family_prices.png
 image_alt: "Sale price of flats relative to the public valuation, family and open-market sales, 2000-2025"
