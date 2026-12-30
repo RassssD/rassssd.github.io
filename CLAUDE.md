@@ -10,11 +10,11 @@ Do not edit `pages/research.md` by hand for this. Each project is one file in `_
 
 1. Copy `_research/_TEMPLATE.md.txt` to `_research/<short-name>.md` (the `.md` ending is required).
 2. Fill in the front matter. `section` is `working` or `older`. Order within a section is by `started` (newest first), so use it to control position.
-3. The body below the front matter is the short description shown next to the figure (Markdown).
+3. The body below the front matter is the description shown on the card (Markdown). Keep it to one or two sentences, about two lines; it can be left empty.
 4. Put the figure in `resources/images/` and PDFs in `resources/papers/`, and point `image` / `pdf` / `links` at them. Files placed inside `_research/` are not published.
 
 Rendering: `pages/research.md` loops over `site.research` per section and calls `_includes/paper.html` for each card. Card styles are the `.paper*` rules in `assets/css/styles.css`. The collection is declared in `_config.yml` with `output: false`, so projects get no pages of their own.
 
 ## Layout
 
-The site column is 800px. A page with `wide: true` in its front matter (currently only `pages/research.md`) gets 1040px, nav included, via `body.wide` in `assets/css/styles.css`. Research cards show text beside the figure (45/55) and stack the figure below the text under 700px. Figures look best exported at about 3:2.
+The site column is 800px. A page with `wide: true` in its front matter (currently only `pages/research.md`) gets 1040px, nav included, via `body.wide` in `assets/css/styles.css`. Research cards show only badge, title, authors, year, the short description and link chips. The abstract and figure sit in one expandable `<details>` panel (abstract beside figure, 45/55, stacked under 700px). Only add a figure when it shows a real result. Figures look best exported at about 3:2.

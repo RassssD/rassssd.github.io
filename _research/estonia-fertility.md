@@ -11,4 +11,4 @@ links:
 image: /resources/images/Estonia_fertility_DID.png
 image_alt: "Estonia fertility difference-in-differences plot"
 ---
-We use administrative data from Estonia to study the effects of the 2017 Law of Large Families, which *quadrupled* marginal child benefits for large families. Exploiting variation across birth orders and marital status, we examine the LLF's effects on fertility patterns, and estimate marginal propensity to consume out of increased child benefits.
+We study how Estonia's Large Family Allowance, which tripled child benefits for families with three or more children, affected fertility, labour supply, and family composition.

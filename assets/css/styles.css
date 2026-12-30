@@ -313,43 +313,64 @@ a:hover {
   color: #2b6cb0;
 }
 
+.paper-links details[open] {
+  /* Open panel takes the full row; other chips wrap below it. */
+  flex-basis: 100%;
+}
+
 .paper-links details[open] summary {
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.75rem;
 }
 
-.abstract-text {
-  font-size: 0.9rem;
-  color: #4a5568;
-  line-height: 1.6;
-  padding-left: 0.75rem;
-  border-left: 2px solid #e2e8f0;
-  margin-top: 0.5rem;
+.paper-desc {
+  max-width: 48rem;
+  color: #2d3748;
+  margin: 0.4rem 0 0.75rem;
 }
 
-.paper-text p:first-child,
-.abstract-text p:first-child {
-  margin-top: 0;
+.paper-desc p {
+  margin: 0;
 }
 
-.paper-text p:last-child,
-.abstract-text p:last-child {
-  margin-bottom: 0;
-}
-
-.paper-body {
+/* Expanded panel: abstract beside the figure, stacked on narrow screens. */
+.paper-panel {
   display: flex;
   align-items: flex-start;
   gap: 1.5rem;
 }
 
-.paper-text {
+.abstract-text {
   flex: 1 1 45%;
   min-width: 0;
+  font-size: 0.9rem;
+  color: #4a5568;
+  line-height: 1.6;
+  padding-left: 0.75rem;
+  border-left: 2px solid #e2e8f0;
+}
+
+.abstract-text p:first-child {
+  margin-top: 0;
+}
+
+.abstract-text p:last-child {
+  margin-bottom: 0;
+}
+
+.paper-figure {
+  flex: 0 0 55%;
+  max-width: 55%;
+  margin: 0;
+}
+
+/* A figure without an abstract keeps the same size, left-aligned. */
+.paper-panel > .paper-figure:only-child {
+  flex-basis: 60%;
+  max-width: 60%;
 }
 
 .paper-image-link {
-  flex: 0 0 55%;
-  max-width: 55%;
+  display: block;
   line-height: 0;
   cursor: zoom-in;
   border-bottom: none;
@@ -366,14 +387,22 @@ a:hover {
   border-radius: 4px;
 }
 
+.paper-figure figcaption {
+  font-size: 0.85rem;
+  color: #718096;
+  margin-top: 0.4rem;
+  line-height: 1.5;
+}
+
 @media (max-width: 700px) {
-  .paper-body {
+  .paper-panel {
     flex-direction: column;
   }
 
-  .paper-image-link {
-    max-width: 100%;
+  .paper-figure,
+  .paper-panel > .paper-figure:only-child {
     flex-basis: auto;
+    max-width: 100%;
   }
 }
 

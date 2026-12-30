@@ -14,9 +14,13 @@ pdf: /resources/papers/file.pdf   # optional, makes the title a link
 links:                      # optional link chips
   - label: Slides
     url: /resources/papers/slides.pdf
-image: /resources/images/figure.png   # optional; put the figure in resources/images/
-image_alt: "Describe the figure"
-abstract: >-                # optional, shown in an expandable "Abstract" chip
+# The abstract and figure are both optional and share one expandable panel,
+# labelled "Abstract" (or "Figure" if there is no abstract). Skip the figure
+# unless it shows a real result.
+abstract: >-
   Abstract text. Can span several lines; blank line = new paragraph.
+image: /resources/images/figure.png   # put the figure in resources/images/, ~3:2
+image_alt: "Describe the figure"
+caption: "Optional one-line note under the figure."
 ---
-Short description shown next to the figure. Markdown works: *italic*, **bold**, [links](https://example.com).
+Optional description shown on the card: one or two sentences, about two lines. Markdown works: *italic*, **bold**, [links](https://example.com).
