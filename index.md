@@ -6,7 +6,7 @@ layout: default
   <div class="hero-text">
     <p>Hi! I am a second-year MRes/PhD student in Economics at the London School of Economics.</p>
     <p>I work on public economics and political economy, with a focus on how policies are designed and implemented.</p>
-    <p>I am advised by Kate Smith.</p>
+    <p>I am advised by <a href="https://katesmith.me/">Kate Smith</a>.</p>
   </div>
   <img src="/images/RasmusDuret_Portrait_2025.jpg" alt="Rasmus Duret" class="hero-photo">
 </div>
