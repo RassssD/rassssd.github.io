@@ -72,7 +72,7 @@ body.wide .nav-container {
 }
 
 .current-work li {
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.8rem;
   line-height: 1.5;
 }
 
@@ -82,7 +82,7 @@ body.wide .nav-container {
 
 .current-work-authors {
   color: #718096;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 }
 
 .current-work-more {
