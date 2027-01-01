@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
@@ -26,7 +26,6 @@
     {% if site.goatcounter and jekyll.environment == 'production' %}
     <script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
     {% endif %}
-    <link rel="alternate" type="application/atom+xml" title="{{ site.description }}" href="/feed.xml">
 </head>
 
 <body{% if page.wide %} class="wide"{% endif %}>

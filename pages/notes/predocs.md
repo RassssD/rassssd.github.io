@@ -3,8 +3,6 @@ layout: default
 title: Predocs
 ---
 
-## Predocs
-
 ### What is a "predoc"?
 
 A predoc essentially implies working as a research assistant for 1-2 years, before going on to do a PhD. This comes mainly from the US, where most people do not do a MSc and therefore often lack the experience and skills to go straight into a PhD from undergrad.

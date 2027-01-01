@@ -4,8 +4,6 @@ url: https://rassssd.github.io
 # Photo used in link previews (Bluesky, Slack, WhatsApp, etc.).
 preview_image: /images/RasmusDuret_Portrait_2025.jpg
 theme: minima
-plugins:
-  - jekyll-feed
 
 markdown: kramdown
 kramdown:

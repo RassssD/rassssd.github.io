@@ -17,7 +17,7 @@ Rendering: `pages/research.md` loops over `site.research` per section and calls 
 
 ## Site-wide settings
 
-`_config.yml` holds the site `description` and `preview_image`, used by the link-preview (Open Graph) tags in `_layouts/default.html`; a page can override the description with its own `description:` front matter. The tab icon is `favicon.ico` plus `images/favicon-32.png` and `images/apple-touch-icon.png` ("RD" in white on #2b6cb0).
+`_config.yml` holds the site `description` and `preview_image`, used by the link-preview (Open Graph) tags in `_layouts/default.html`; a page can override the description with its own `description:` front matter. The tab icon is `favicon.ico` plus `images/favicon-32.png` and `images/apple-touch-icon.png` ("RD" in white on navy #1a365d).
 
 ## Layout
 
